@@ -4,7 +4,7 @@ import asyncio, time, re, os, hashlib
 from typing import Literal
 from fastapi import APIRouter, Request, HTTPException, Query
 from pydantic import BaseModel, Field
-import search, crawl, models
+import search, crawl, models, catalog
 from storage import event, rows, transaction, put, get, uid
 
 router = APIRouter(prefix="/api/knowledge")
@@ -22,6 +22,7 @@ def stats():
         status = get(sql, "kb", "job", "latest", {"status": "Starter collection"})
     return dict(
         articles=len(index.docs),
+        catalog_entries=len(catalog.catalog),
         chunks=len(index.items),
         images=sum("image" in c for _, c, *_ in index.items),
         categories=sorted(set(d["category"] for d in index.docs)),
@@ -101,6 +102,8 @@ async def query(body: Question, request: Request):
     with transaction() as sql:
         expert = get(sql, space, "expert", teach_key(q), {})
     sources = index.find(q + " " + context, body.mode)
+    if not sources and not expert:
+        sources = await catalog.lookup(q)
     answer = ""
     model = "Local retrieval"
     if expert:

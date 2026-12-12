@@ -170,6 +170,12 @@ async def run(limit=0, force=False):
             if not urls or len(urls) < history.get("total", 0) * 0.8:
                 raise ValueError("Incomplete sitemap")
             known = set(previous)
+            known.update(
+                row[0]
+                for row in sql(
+                    "SELECT id FROM records WHERE space=? AND kind=?", "kb", "on-demand"
+                )
+            )
             if HOST == "support.brilliantdirectories.com":
                 from pathlib import Path
 
@@ -178,6 +184,8 @@ async def run(limit=0, force=False):
                         d["id"] for d in json.load(open("datasets/knowledge.json"))
                     )
             removed = known - set(urls)
+            if len(removed) > max(10, len(known) * 0.2):
+                raise ValueError("Unexpected sitemap removals")
             for id in removed:
                 put(sql, "kb", "article", id, dict(id=id, removed=True))
                 put(sql, "kb", "manifest", id, dict(id=id, status="removed"))
@@ -194,6 +202,7 @@ async def run(limit=0, force=False):
                 ):
                     continue
                 queue.append((id, url, stamp))
+            queue.sort(key=lambda entry: previous.get(entry[0], {}).get("checked", 0))
             state = dict(
                 started=time.time(),
                 total=len(urls),
@@ -222,6 +231,12 @@ async def run(limit=0, force=False):
                                 caption = get(sql, "kb", "ocr", h, {}).get("text")
                             if not caption:
                                 caption = await asyncio.to_thread(ocr, data)
+                                if os.getenv("ENABLE_VISION") == "true":
+                                    import models
+
+                                    caption = await models.describe(
+                                        data, im["context"], caption
+                                    )
                                 with transaction(True) as sql:
                                     put(sql, "kb", "ocr", h, dict(text=caption))
                             im.update(hash=h, caption=caption)
@@ -251,6 +266,11 @@ async def run(limit=0, force=False):
                         state["changed"] += 1
                     m.update(status="ok", hash=h)
                 except Exception as e:
+                    if isinstance(
+                        e, httpx.HTTPStatusError
+                    ) and e.response.status_code in (404, 410):
+                        with transaction(True) as sql:
+                            put(sql, "kb", "article", id, dict(id=id, removed=True))
                     m.update(status="failed", error=type(e).__name__)
                     state["failed"] += 1
                 state["checked"] += 1

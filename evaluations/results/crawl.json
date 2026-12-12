@@ -1,0 +1,18 @@
+{
+  "started": 1797054014.654303,
+  "total": 1560,
+  "removed": 0,
+  "skipped": 0,
+  "changed": 1559,
+  "failed": 1,
+  "checked": 1560,
+  "ocr": 0,
+  "status": "finished",
+  "finished": 1797054709.608053,
+  "remaining": 0,
+  "chunks": 9727,
+  "image_references": 6352,
+  "categories": 12,
+  "folders": 143,
+  "scope": "local bulk text pass, distinct from the curated starter and its 8 OCR reviews"
+}

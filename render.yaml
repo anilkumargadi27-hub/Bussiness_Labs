@@ -12,3 +12,5 @@ services:
         value: "40"
       - key: IMAGE_LIMIT
         value: "1"
+      - key: USE_CATALOG
+        value: "1"

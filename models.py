@@ -14,7 +14,7 @@ def admin(token):
     )
 
 
-async def generate(space, role, task, data, schema, model=MODEL):
+async def generate(space, role, task, data, schema, model=MODEL, photo=None):
     if not KEY:
         raise HTTPException(503, "Claude credentials unavailable")
     tool = {
@@ -33,6 +33,22 @@ async def generate(space, role, task, data, schema, model=MODEL):
             {"role": "user", "content": json.dumps(data, ensure_ascii=False)[:48000]}
         ],
     }
+    if photo:
+        import base64
+
+        mime = "image/png" if photo.startswith(b"\x89PNG") else "image/jpeg"
+        message = payload["messages"][0]
+        message["content"] = [
+            {
+                "type": "image",
+                "source": {
+                    "type": "base64",
+                    "media_type": mime,
+                    "data": base64.b64encode(photo).decode(),
+                },
+            },
+            {"type": "text", "text": message["content"]},
+        ]
     start = time.monotonic()
     async with httpx.AsyncClient(timeout=55, trust_env=False) as client:
         for attempt in range(3):
@@ -67,3 +83,23 @@ async def generate(space, role, task, data, schema, model=MODEL):
         502,
         "Claude request failed validation or provider unavailable. Retry or use demo mode.",
     )
+
+
+async def describe(raw, context, ocr):
+    from pydantic import BaseModel
+
+    class Description(BaseModel):
+        controls: str
+        uncertain: bool
+
+    if len(raw) > 3500000 or not raw.startswith((b"\x89PNG", b"\xff\xd8")):
+        return ocr
+    r = await generate(
+        "kb",
+        "vision",
+        "Describe visible control labels and relationships in this documentation screenshot. Flag unreadable evidence.",
+        dict(context=context, ocr=ocr),
+        Description,
+        photo=raw,
+    )
+    return ocr if r.uncertain else r.controls

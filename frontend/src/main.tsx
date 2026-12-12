@@ -48,6 +48,7 @@ type Source = {
 };
 type Stats = {
   articles: number;
+  catalog_entries: number;
   chunks: number;
   images: number;
   categories: string[];
@@ -363,7 +364,7 @@ function App() {
           <div className="grow" />
           <button className="status" onClick={() => go(5)}>
             <i />
-            {health?.live ? "Claude live" : "Local demo"}
+            {health?.live ? "Claude live" : "Demo mode"}
           </button>
           <button
             className="avatar"
@@ -610,7 +611,8 @@ function Brain({ run, go, stats, err }: Props) {
               <Globe2 /> Brilliant Directories
             </div>
             {[
-              ["Articles", stats?.articles],
+              ["Indexed pages", stats?.articles],
+              ["Catalog entries", stats?.catalog_entries],
               ["Text chunks", stats?.chunks],
               ["Screenshots", stats?.images],
               ["Categories", stats?.categories.length],
