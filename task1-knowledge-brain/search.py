@@ -5,9 +5,9 @@ from pathlib import Path
 from storage import transaction, rows
 
 STOP = set(
-    "i me my we do how the they them what where when why you can could about this that on into to for then at with is an if in from are be of our by its show it have has will would get does us as set use using up please your help want need add make site website change default a or and there which should other has more tell all like support brilliant directories new edit setting settings".split()
+    "i me my we do how the they them what where when why you can could about this that on into to for then at with is an if in from are be of our by its show it have has will would get does us as set use using up please your help want need add make site website default a or and there which should other has more tell all like support brilliant directories setting settings".split()
 )
-GROUPS = "radius distance proximity nearby|password passcode login credential|image picture photo|filter refine narrow|mobile smartphone phone|checkout signup|refund reimbursement|coupon discount voucher|field input|notification alert|member user profile|sort sorting ordering order|email mail|join joined registration|template layout|import csv|logo branding|stripe stripeconnect|map maps|configure setup configuration|category categories".split(
+GROUPS = "modify edit editing change customize update|new create blank|radius distance proximity nearby|password passcode login credential|image picture photo|filter refine narrow|mobile smartphone phone|checkout signup|refund reimbursement|coupon discount voucher|field input|notification alert|member user profile|sort sorting ordering order|email mail|join joined registration|template layout|import csv|logo branding|stripe stripeconnect|map maps|configure setup configuration|category categories".split(
     "|"
 )
 SYN = {t: g.split()[0] for g in GROUPS for t in g.split()}

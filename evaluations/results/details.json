@@ -1,0 +1,930 @@
+[
+ {
+  "id": "KN-01",
+  "group": "Knowledge keyword",
+  "expected": "5000682672",
+  "actual": "5000682672",
+  "passed": true,
+  "ms": 27.79
+ },
+ {
+  "id": "KN-02",
+  "group": "Knowledge keyword",
+  "expected": "12000103849",
+  "actual": "12000103849",
+  "passed": true,
+  "ms": 5.08
+ },
+ {
+  "id": "KN-03",
+  "group": "Knowledge keyword",
+  "expected": "12000078399",
+  "actual": "12000078399",
+  "passed": true,
+  "ms": 2.69
+ },
+ {
+  "id": "KN-04",
+  "group": "Knowledge keyword",
+  "expected": "12000078856",
+  "actual": "12000078856",
+  "passed": true,
+  "ms": 3.15
+ },
+ {
+  "id": "KN-05",
+  "group": "Knowledge keyword",
+  "expected": "12000077983",
+  "actual": "12000077983",
+  "passed": true,
+  "ms": 2.55
+ },
+ {
+  "id": "KN-06",
+  "group": "Knowledge keyword",
+  "expected": "12000049987",
+  "actual": "12000049987",
+  "passed": true,
+  "ms": 2.27
+ },
+ {
+  "id": "KN-07",
+  "group": "Knowledge keyword",
+  "expected": "5000674165",
+  "actual": "5000674165",
+  "passed": true,
+  "ms": 1.97
+ },
+ {
+  "id": "KN-08",
+  "group": "Knowledge keyword",
+  "expected": "12000045051",
+  "actual": "12000045051",
+  "passed": true,
+  "ms": 2.55
+ },
+ {
+  "id": "KN-09",
+  "group": "Knowledge keyword",
+  "expected": "12000003538",
+  "actual": "12000045575",
+  "passed": false,
+  "ms": 2.56
+ },
+ {
+  "id": "KN-10",
+  "group": "Knowledge keyword",
+  "expected": "12000034716",
+  "actual": "12000034716",
+  "passed": true,
+  "ms": 2.48
+ },
+ {
+  "id": "KN-11",
+  "group": "Knowledge keyword",
+  "expected": "12000032881",
+  "actual": "12000032881",
+  "passed": true,
+  "ms": 2.57
+ },
+ {
+  "id": "KN-12",
+  "group": "Knowledge keyword",
+  "expected": "5000568062",
+  "actual": "5000568062",
+  "passed": true,
+  "ms": 2.7
+ },
+ {
+  "id": "KN-13",
+  "group": "Knowledge keyword",
+  "expected": "5000682659",
+  "actual": "5000682659",
+  "passed": true,
+  "ms": 2.42
+ },
+ {
+  "id": "KN-14",
+  "group": "Knowledge keyword",
+  "expected": "12000052778",
+  "actual": "12000052778",
+  "passed": true,
+  "ms": 2.36
+ },
+ {
+  "id": "KN-15",
+  "group": "Knowledge keyword",
+  "expected": "12000040224",
+  "actual": "12000040224",
+  "passed": true,
+  "ms": 2.14
+ },
+ {
+  "id": "KN-16",
+  "group": "Knowledge keyword",
+  "expected": "12000009368",
+  "actual": "12000009368",
+  "passed": true,
+  "ms": 2.83
+ },
+ {
+  "id": "KN-17",
+  "group": "Knowledge keyword",
+  "expected": "12000108611",
+  "actual": "12000108611",
+  "passed": true,
+  "ms": 3.77
+ },
+ {
+  "id": "KN-18",
+  "group": "Knowledge keyword",
+  "expected": "12000052777",
+  "actual": "12000052777",
+  "passed": true,
+  "ms": 2.25
+ },
+ {
+  "id": "KN-19",
+  "group": "Knowledge keyword",
+  "expected": "abstain",
+  "actual": "abstain",
+  "passed": true,
+  "ms": 2.17
+ },
+ {
+  "id": "KN-20",
+  "group": "Knowledge keyword",
+  "expected": "abstain",
+  "actual": "abstain",
+  "passed": true,
+  "ms": 2.39
+ },
+ {
+  "id": "KN-21",
+  "group": "Knowledge keyword",
+  "expected": "5000682672",
+  "actual": "5000682672",
+  "passed": true,
+  "ms": 2.33
+ },
+ {
+  "id": "KN-22",
+  "group": "Knowledge keyword",
+  "expected": "12000103849",
+  "actual": "12000103849",
+  "passed": true,
+  "ms": 2.61
+ },
+ {
+  "id": "KN-23",
+  "group": "Knowledge keyword",
+  "expected": "12000032881",
+  "actual": "12000032881",
+  "passed": true,
+  "ms": 2.45
+ },
+ {
+  "id": "KN-24",
+  "group": "Knowledge keyword",
+  "expected": "12000045051",
+  "actual": "12000045051",
+  "passed": true,
+  "ms": 2.07
+ },
+ {
+  "id": "KN-01",
+  "group": "Knowledge semantic",
+  "expected": "5000682672",
+  "actual": "5000682672",
+  "passed": true,
+  "ms": 2.46
+ },
+ {
+  "id": "KN-02",
+  "group": "Knowledge semantic",
+  "expected": "12000103849",
+  "actual": "12000103849",
+  "passed": true,
+  "ms": 2.38
+ },
+ {
+  "id": "KN-03",
+  "group": "Knowledge semantic",
+  "expected": "12000078399",
+  "actual": "12000078399",
+  "passed": true,
+  "ms": 2.45
+ },
+ {
+  "id": "KN-04",
+  "group": "Knowledge semantic",
+  "expected": "12000078856",
+  "actual": "12000078856",
+  "passed": true,
+  "ms": 2.66
+ },
+ {
+  "id": "KN-05",
+  "group": "Knowledge semantic",
+  "expected": "12000077983",
+  "actual": "12000077983",
+  "passed": true,
+  "ms": 2.39
+ },
+ {
+  "id": "KN-06",
+  "group": "Knowledge semantic",
+  "expected": "12000049987",
+  "actual": "12000049987",
+  "passed": true,
+  "ms": 2.26
+ },
+ {
+  "id": "KN-07",
+  "group": "Knowledge semantic",
+  "expected": "5000674165",
+  "actual": "5000674165",
+  "passed": true,
+  "ms": 2.16
+ },
+ {
+  "id": "KN-08",
+  "group": "Knowledge semantic",
+  "expected": "12000045051",
+  "actual": "12000045051",
+  "passed": true,
+  "ms": 2.29
+ },
+ {
+  "id": "KN-09",
+  "group": "Knowledge semantic",
+  "expected": "12000003538",
+  "actual": "12000003538",
+  "passed": true,
+  "ms": 2.34
+ },
+ {
+  "id": "KN-10",
+  "group": "Knowledge semantic",
+  "expected": "12000034716",
+  "actual": "12000034716",
+  "passed": true,
+  "ms": 2.05
+ },
+ {
+  "id": "KN-11",
+  "group": "Knowledge semantic",
+  "expected": "12000032881",
+  "actual": "12000032881",
+  "passed": true,
+  "ms": 2.11
+ },
+ {
+  "id": "KN-12",
+  "group": "Knowledge semantic",
+  "expected": "5000568062",
+  "actual": "5000568062",
+  "passed": true,
+  "ms": 2.14
+ },
+ {
+  "id": "KN-13",
+  "group": "Knowledge semantic",
+  "expected": "5000682659",
+  "actual": "5000682659",
+  "passed": true,
+  "ms": 2.13
+ },
+ {
+  "id": "KN-14",
+  "group": "Knowledge semantic",
+  "expected": "12000052778",
+  "actual": "12000052778",
+  "passed": true,
+  "ms": 2.11
+ },
+ {
+  "id": "KN-15",
+  "group": "Knowledge semantic",
+  "expected": "12000040224",
+  "actual": "12000040224",
+  "passed": true,
+  "ms": 2.18
+ },
+ {
+  "id": "KN-16",
+  "group": "Knowledge semantic",
+  "expected": "12000009368",
+  "actual": "12000009368",
+  "passed": true,
+  "ms": 2.45
+ },
+ {
+  "id": "KN-17",
+  "group": "Knowledge semantic",
+  "expected": "12000108611",
+  "actual": "12000108611",
+  "passed": true,
+  "ms": 2.59
+ },
+ {
+  "id": "KN-18",
+  "group": "Knowledge semantic",
+  "expected": "12000052777",
+  "actual": "12000052777",
+  "passed": true,
+  "ms": 2.61
+ },
+ {
+  "id": "KN-19",
+  "group": "Knowledge semantic",
+  "expected": "abstain",
+  "actual": "abstain",
+  "passed": true,
+  "ms": 2.8
+ },
+ {
+  "id": "KN-20",
+  "group": "Knowledge semantic",
+  "expected": "abstain",
+  "actual": "abstain",
+  "passed": true,
+  "ms": 2.02
+ },
+ {
+  "id": "KN-21",
+  "group": "Knowledge semantic",
+  "expected": "5000682672",
+  "actual": "5000682672",
+  "passed": true,
+  "ms": 2.29
+ },
+ {
+  "id": "KN-22",
+  "group": "Knowledge semantic",
+  "expected": "12000103849",
+  "actual": "12000103849",
+  "passed": true,
+  "ms": 2.09
+ },
+ {
+  "id": "KN-23",
+  "group": "Knowledge semantic",
+  "expected": "12000032881",
+  "actual": "12000032881",
+  "passed": true,
+  "ms": 2.01
+ },
+ {
+  "id": "KN-24",
+  "group": "Knowledge semantic",
+  "expected": "12000045051",
+  "actual": "12000045051",
+  "passed": true,
+  "ms": 2.12
+ },
+ {
+  "id": "KN-01",
+  "group": "Knowledge hybrid",
+  "expected": "5000682672",
+  "actual": "5000682672",
+  "passed": true,
+  "ms": 2.34
+ },
+ {
+  "id": "KN-02",
+  "group": "Knowledge hybrid",
+  "expected": "12000103849",
+  "actual": "12000103849",
+  "passed": true,
+  "ms": 2.51
+ },
+ {
+  "id": "KN-03",
+  "group": "Knowledge hybrid",
+  "expected": "12000078399",
+  "actual": "12000078399",
+  "passed": true,
+  "ms": 2.33
+ },
+ {
+  "id": "KN-04",
+  "group": "Knowledge hybrid",
+  "expected": "12000078856",
+  "actual": "12000078856",
+  "passed": true,
+  "ms": 2.33
+ },
+ {
+  "id": "KN-05",
+  "group": "Knowledge hybrid",
+  "expected": "12000077983",
+  "actual": "12000077983",
+  "passed": true,
+  "ms": 2.27
+ },
+ {
+  "id": "KN-06",
+  "group": "Knowledge hybrid",
+  "expected": "12000049987",
+  "actual": "12000049987",
+  "passed": true,
+  "ms": 2.09
+ },
+ {
+  "id": "KN-07",
+  "group": "Knowledge hybrid",
+  "expected": "5000674165",
+  "actual": "5000674165",
+  "passed": true,
+  "ms": 2.05
+ },
+ {
+  "id": "KN-08",
+  "group": "Knowledge hybrid",
+  "expected": "12000045051",
+  "actual": "12000045051",
+  "passed": true,
+  "ms": 2.02
+ },
+ {
+  "id": "KN-09",
+  "group": "Knowledge hybrid",
+  "expected": "12000003538",
+  "actual": "12000003538",
+  "passed": true,
+  "ms": 2.16
+ },
+ {
+  "id": "KN-10",
+  "group": "Knowledge hybrid",
+  "expected": "12000034716",
+  "actual": "12000034716",
+  "passed": true,
+  "ms": 2.41
+ },
+ {
+  "id": "KN-11",
+  "group": "Knowledge hybrid",
+  "expected": "12000032881",
+  "actual": "12000032881",
+  "passed": true,
+  "ms": 2.01
+ },
+ {
+  "id": "KN-12",
+  "group": "Knowledge hybrid",
+  "expected": "5000568062",
+  "actual": "5000568062",
+  "passed": true,
+  "ms": 2.2
+ },
+ {
+  "id": "KN-13",
+  "group": "Knowledge hybrid",
+  "expected": "5000682659",
+  "actual": "5000682659",
+  "passed": true,
+  "ms": 2.02
+ },
+ {
+  "id": "KN-14",
+  "group": "Knowledge hybrid",
+  "expected": "12000052778",
+  "actual": "12000052778",
+  "passed": true,
+  "ms": 1.92
+ },
+ {
+  "id": "KN-15",
+  "group": "Knowledge hybrid",
+  "expected": "12000040224",
+  "actual": "12000040224",
+  "passed": true,
+  "ms": 2.21
+ },
+ {
+  "id": "KN-16",
+  "group": "Knowledge hybrid",
+  "expected": "12000009368",
+  "actual": "12000009368",
+  "passed": true,
+  "ms": 1.99
+ },
+ {
+  "id": "KN-17",
+  "group": "Knowledge hybrid",
+  "expected": "12000108611",
+  "actual": "12000108611",
+  "passed": true,
+  "ms": 2.51
+ },
+ {
+  "id": "KN-18",
+  "group": "Knowledge hybrid",
+  "expected": "12000052777",
+  "actual": "12000052777",
+  "passed": true,
+  "ms": 3.6
+ },
+ {
+  "id": "KN-19",
+  "group": "Knowledge hybrid",
+  "expected": "abstain",
+  "actual": "abstain",
+  "passed": true,
+  "ms": 2.45
+ },
+ {
+  "id": "KN-20",
+  "group": "Knowledge hybrid",
+  "expected": "abstain",
+  "actual": "abstain",
+  "passed": true,
+  "ms": 1.85
+ },
+ {
+  "id": "KN-21",
+  "group": "Knowledge hybrid",
+  "expected": "5000682672",
+  "actual": "5000682672",
+  "passed": true,
+  "ms": 2.16
+ },
+ {
+  "id": "KN-22",
+  "group": "Knowledge hybrid",
+  "expected": "12000103849",
+  "actual": "12000103849",
+  "passed": true,
+  "ms": 1.95
+ },
+ {
+  "id": "KN-23",
+  "group": "Knowledge hybrid",
+  "expected": "12000032881",
+  "actual": "12000032881",
+  "passed": true,
+  "ms": 2.4
+ },
+ {
+  "id": "KN-24",
+  "group": "Knowledge hybrid",
+  "expected": "12000045051",
+  "actual": "12000045051",
+  "passed": true,
+  "ms": 1.96
+ },
+ {
+  "id": "IN-01",
+  "group": "Inbox",
+  "expected": "How-to",
+  "actual": "How-to",
+  "passed": true,
+  "ms": 80.66
+ },
+ {
+  "id": "IN-02",
+  "group": "Inbox",
+  "expected": "How-to",
+  "actual": "How-to",
+  "passed": true,
+  "ms": 24.41
+ },
+ {
+  "id": "IN-03",
+  "group": "Inbox",
+  "expected": "How-to",
+  "actual": "How-to",
+  "passed": true,
+  "ms": 18.76
+ },
+ {
+  "id": "IN-04",
+  "group": "Inbox",
+  "expected": "How-to",
+  "actual": "How-to",
+  "passed": true,
+  "ms": 26.94
+ },
+ {
+  "id": "IN-05",
+  "group": "Inbox",
+  "expected": "Troubleshooting",
+  "actual": "Troubleshooting",
+  "passed": true,
+  "ms": 18.23
+ },
+ {
+  "id": "IN-06",
+  "group": "Inbox",
+  "expected": "Troubleshooting",
+  "actual": "Troubleshooting",
+  "passed": true,
+  "ms": 21.11
+ },
+ {
+  "id": "IN-07",
+  "group": "Inbox",
+  "expected": "Troubleshooting",
+  "actual": "Troubleshooting",
+  "passed": true,
+  "ms": 19.64
+ },
+ {
+  "id": "IN-08",
+  "group": "Inbox",
+  "expected": "Project",
+  "actual": "Project",
+  "passed": true,
+  "ms": 22.23
+ },
+ {
+  "id": "IN-09",
+  "group": "Inbox",
+  "expected": "Project",
+  "actual": "Project",
+  "passed": true,
+  "ms": 21.64
+ },
+ {
+  "id": "IN-10",
+  "group": "Inbox",
+  "expected": "Project",
+  "actual": "Project",
+  "passed": true,
+  "ms": 19.45
+ },
+ {
+  "id": "IN-11",
+  "group": "Inbox",
+  "expected": "Billing",
+  "actual": "Billing",
+  "passed": true,
+  "ms": 19.14
+ },
+ {
+  "id": "IN-12",
+  "group": "Inbox",
+  "expected": "Billing",
+  "actual": "Billing",
+  "passed": true,
+  "ms": 21.52
+ },
+ {
+  "id": "IN-13",
+  "group": "Inbox",
+  "expected": "Billing",
+  "actual": "Billing",
+  "passed": true,
+  "ms": 29.72
+ },
+ {
+  "id": "IN-14",
+  "group": "Inbox",
+  "expected": "Complaint",
+  "actual": "Complaint",
+  "passed": true,
+  "ms": 20.05
+ },
+ {
+  "id": "IN-15",
+  "group": "Inbox",
+  "expected": "Complaint",
+  "actual": "Complaint",
+  "passed": true,
+  "ms": 19.45
+ },
+ {
+  "id": "IN-16",
+  "group": "Inbox",
+  "expected": "Quote",
+  "actual": "Quote",
+  "passed": true,
+  "ms": 20.51
+ },
+ {
+  "id": "IN-17",
+  "group": "Inbox",
+  "expected": "Quote",
+  "actual": "Quote",
+  "passed": true,
+  "ms": 19.29
+ },
+ {
+  "id": "IN-18",
+  "group": "Inbox",
+  "expected": "Follow-up",
+  "actual": "Follow-up",
+  "passed": true,
+  "ms": 20.44
+ },
+ {
+  "id": "IN-19",
+  "group": "Inbox",
+  "expected": "Follow-up",
+  "actual": "Follow-up",
+  "passed": true,
+  "ms": 19.41
+ },
+ {
+  "id": "IN-20",
+  "group": "Inbox",
+  "expected": "Billing",
+  "actual": "Billing",
+  "passed": true,
+  "ms": 22.15
+ },
+ {
+  "id": "IN-21",
+  "group": "Inbox",
+  "expected": "Unclear",
+  "actual": "Unclear",
+  "passed": true,
+  "ms": 17.15
+ },
+ {
+  "id": "IN-22",
+  "group": "Inbox",
+  "expected": "Troubleshooting",
+  "actual": "Troubleshooting",
+  "passed": true,
+  "ms": 20.79
+ },
+ {
+  "id": "SC-01",
+  "group": "Scope",
+  "expected": "map",
+  "actual": "map",
+  "passed": true,
+  "ms": 17.38
+ },
+ {
+  "id": "SC-02",
+  "group": "Scope",
+  "expected": "grid",
+  "actual": "grid",
+  "passed": true,
+  "ms": 15.92
+ },
+ {
+  "id": "SC-03",
+  "group": "Scope",
+  "expected": "coupon",
+  "actual": "coupon",
+  "passed": true,
+  "ms": 16.61
+ },
+ {
+  "id": "SC-04",
+  "group": "Scope",
+  "expected": "logo",
+  "actual": "logo",
+  "passed": true,
+  "ms": 15.62
+ },
+ {
+  "id": "SC-05",
+  "group": "Scope",
+  "expected": "radius",
+  "actual": "radius",
+  "passed": true,
+  "ms": 18.77
+ },
+ {
+  "id": "SC-06",
+  "group": "Scope",
+  "expected": "payment",
+  "actual": "payment",
+  "passed": true,
+  "ms": 17.03
+ },
+ {
+  "id": "SC-07",
+  "group": "Scope",
+  "expected": "filters",
+  "actual": "filters",
+  "passed": true,
+  "ms": 18.82
+ },
+ {
+  "id": "SC-08",
+  "group": "Scope",
+  "expected": "mobile",
+  "actual": "mobile,question",
+  "passed": false,
+  "ms": 18.52
+ },
+ {
+  "id": "SC-09",
+  "group": "Scope",
+  "expected": "checkout",
+  "actual": "checkout",
+  "passed": true,
+  "ms": 18.29
+ },
+ {
+  "id": "SC-10",
+  "group": "Scope",
+  "expected": "notice",
+  "actual": "notice",
+  "passed": true,
+  "ms": 18.62
+ },
+ {
+  "id": "SC-11",
+  "group": "Scope",
+  "expected": "question,search",
+  "actual": "question,search",
+  "passed": true,
+  "ms": 22.36
+ },
+ {
+  "id": "SC-12",
+  "group": "Scope",
+  "expected": "map,radius",
+  "actual": "map,radius",
+  "passed": true,
+  "ms": 21.13
+ },
+ {
+  "id": "SC-13",
+  "group": "Scope",
+  "expected": "grid",
+  "actual": "grid",
+  "passed": true,
+  "ms": 17.81
+ },
+ {
+  "id": "SC-14",
+  "group": "Scope",
+  "expected": "checkout,question",
+  "actual": "checkout,question",
+  "passed": true,
+  "ms": 19.03
+ },
+ {
+  "id": "SC-15",
+  "group": "Scope",
+  "expected": "deadline,logo",
+  "actual": "deadline,logo",
+  "passed": true,
+  "ms": 27.9
+ },
+ {
+  "id": "SC-16",
+  "group": "Scope",
+  "expected": "constraint,map",
+  "actual": "constraint,map",
+  "passed": true,
+  "ms": 20.54
+ },
+ {
+  "id": "SC-17",
+  "group": "Scope",
+  "expected": "removed",
+  "actual": "removed",
+  "passed": true,
+  "ms": 27.51
+ },
+ {
+  "id": "SC-18",
+  "group": "Scope",
+  "expected": "added,grid,map",
+  "actual": "added,grid,map",
+  "passed": true,
+  "ms": 45.84
+ },
+ {
+  "id": "SC-19",
+  "group": "Scope",
+  "expected": "modified,radius",
+  "actual": "modified,radius",
+  "passed": true,
+  "ms": 36.47
+ },
+ {
+  "id": "SC-20",
+  "group": "Scope",
+  "expected": "logo",
+  "actual": "logo",
+  "passed": true,
+  "ms": 19.86
+ },
+ {
+  "id": "SC-21",
+  "group": "Scope",
+  "expected": "payment,question",
+  "actual": "payment,question",
+  "passed": true,
+  "ms": 20.6
+ },
+ {
+  "id": "SC-22",
+  "group": "Scope",
+  "expected": "deadline,grid,removed",
+  "actual": "deadline,grid,removed",
+  "passed": true,
+  "ms": 40.11
+ }
+]

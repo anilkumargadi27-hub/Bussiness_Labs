@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-12",
+  "groups": [
+    {
+      "name": "Knowledge keyword",
+      "metric": "First source or abstention",
+      "total": 24,
+      "passed": 23,
+      "ms": 2.51,
+      "p95_ms": 4.88,
+      "failures": [
+        "KN-09"
+      ]
+    },
+    {
+      "name": "Knowledge semantic",
+      "metric": "First source or abstention",
+      "total": 24,
+      "passed": 24,
+      "ms": 2.27,
+      "p95_ms": 2.65,
+      "failures": []
+    },
+    {
+      "name": "Knowledge hybrid",
+      "metric": "First source or abstention",
+      "total": 24,
+      "passed": 24,
+      "ms": 2.18,
+      "p95_ms": 2.51,
+      "failures": []
+    },
+    {
+      "name": "Inbox",
+      "metric": "Primary intent",
+      "total": 22,
+      "passed": 22,
+      "ms": 20.48,
+      "p95_ms": 29.58,
+      "failures": []
+    },
+    {
+      "name": "Scope",
+      "metric": "Exact topics and change flags",
+      "total": 22,
+      "passed": 21,
+      "ms": 18.93,
+      "p95_ms": 39.93,
+      "failures": [
+        "SC-08"
+      ]
+    }
+  ],
+  "mode": "Offline \u00b7 local HTTP \u00b7 no provider calls",
+  "model_cost": null
+}
