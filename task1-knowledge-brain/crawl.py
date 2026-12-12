@@ -113,11 +113,20 @@ def ocr(raw):
     )
 
 
+def rotate_fresh_batch(queue, limit, day):
+    """Distribute the first batch over the calendar, even on a fresh disk."""
+    if limit and len(queue) > limit:
+        start = (day * limit) % len(queue)
+        return queue[start:] + queue[:start]
+    return queue
+
+
 async def run(limit=0, force=False):
     image_limit = int(os.getenv("IMAGE_LIMIT", "2"))
     vision = os.getenv("ENABLE_VISION") == "true"
     image_policy = f"{image_limit}:{vision}"
     gate = asyncio.Lock()
+    ocr_slot = asyncio.Semaphore(1)
     robot = RobotFileParser()
     interval = float(os.getenv("CRAWL_INTERVAL", "1"))
     async with httpx.AsyncClient(headers={"User-Agent": UA}, timeout=18) as client:
@@ -213,6 +222,8 @@ async def run(limit=0, force=False):
                     continue
                 queue.append((id, url, stamp))
             queue.sort(key=lambda entry: previous.get(entry[0], {}).get("checked", 0))
+            if not previous and not force and os.getenv("ROTATE_DAILY") == "1":
+                queue = rotate_fresh_batch(queue, limit, int(time.time() // 86400))
             state = dict(
                 started=time.time(),
                 total=len(urls),
@@ -222,6 +233,8 @@ async def run(limit=0, force=False):
                 failed=0,
                 checked=0,
                 ocr=0,
+                image_attempts=0,
+                unreadable=0,
                 status="running",
             )
             put(sql, "kb", "job", "latest", state)
@@ -238,6 +251,7 @@ async def run(limit=0, force=False):
                         d["images"] if image_limit < 0 else d["images"][:image_limit]
                     )
                     for im in selected:
+                        state["image_attempts"] += 1
                         try:
                             data = await fetch(im["image"], True)
                             h = digest(data)
@@ -247,7 +261,8 @@ async def run(limit=0, force=False):
                                     "text"
                                 )
                             if not caption:
-                                caption = await asyncio.to_thread(ocr, data)
+                                async with ocr_slot:
+                                    caption = await asyncio.to_thread(ocr, data)
                                 if vision:
                                     import models
 
@@ -268,7 +283,11 @@ async def run(limit=0, force=False):
                                     )
                                 )
                                 state["ocr"] += 1
+                            else:
+                                im["uncertain"] = True
+                                state["unreadable"] += 1
                         except Exception:
+                            state["unreadable"] += 1
                             im["uncertain"] = True
                     h = digest(json.dumps(d, sort_keys=True).encode())
                     if h != previous.get(id, {}).get("hash"):

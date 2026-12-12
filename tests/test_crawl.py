@@ -120,3 +120,10 @@ def test_image_policy_and_removed_catalog(tmp_path, monkeypatch):
     monkeypatch.setenv("IMAGE_LIMIT", "-1")
     assert asyncio.run(crawl.run())["ocr"] == 3
     assert asyncio.run(crawl.run())["skipped"] == 1
+
+
+def test_calendar_rotation():
+    pool = list(range(11))
+    batches = [crawl.rotate_fresh_batch(pool, 4, n)[:4] for n in range(3)]
+    assert batches == [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 0]]
+    assert crawl.rotate_fresh_batch(pool, 0, 4) == pool

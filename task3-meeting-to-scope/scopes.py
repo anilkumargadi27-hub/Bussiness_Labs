@@ -101,6 +101,8 @@ def pdf(id: str, request: Request):
         add(r["description"])
         add(r["feasibility"] + " · " + r["dependency"])
         add(r["acceptance"])
+        if r.get("follow_up"):
+            add(r["follow_up"], "Italic")
         if r["before"]:
             add("Previously: " + r["before"])
         for t in r["tasks"]:

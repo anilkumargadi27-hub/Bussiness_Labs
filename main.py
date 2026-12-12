@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 sys.path[:0] = ["task1-knowledge-brain", "task3-meeting-to-scope"]
 import brain, scopes, models
+import recovery
 from storage import transaction, rows, initialize, uid, URL
 
 inbox = "http://127.0.0.1:" + os.getenv("INBOX_PORT", "8101")
@@ -28,7 +29,9 @@ app = FastAPI(
 )
 app.include_router(brain.router)
 app.include_router(scopes.router)
+app.include_router(recovery.router)
 limits = collections.Counter()
+instance = uid()
 
 
 @app.middleware("http")
@@ -54,6 +57,16 @@ async def isolate(request: Request, call_next):
                 },
                 401,
             )
+        if (
+            request.method == "POST"
+            and request.headers.get("x-instance", instance) != instance
+        ):
+            return JSONResponse(
+                {
+                    "detail": "Server restarted. Reload this page to recover your saved work."
+                },
+                409,
+            )
         secret = request.headers.get("x-admin", "")
         operator = models.admin(secret)
         if request.method == "POST" and not operator and request.client:
@@ -74,6 +87,7 @@ async def isolate(request: Request, call_next):
             "x-admin": secret if operator else "",
         }
     resp = await call_next(request)
+    resp.headers["X-Instance"] = instance
     resp.headers["X-Request-Id"] = uid()
     resp.headers["Referrer-Policy"] = "no-referrer"
     resp.headers["X-Content-Type-Options"] = "nosniff"

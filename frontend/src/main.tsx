@@ -57,6 +57,9 @@ type Stats = {
     status: string;
     total?: number;
     checked?: number;
+    ocr?: number;
+    image_attempts?: number;
+    unreadable?: number;
     failed?: number;
     finished?: number;
   };
@@ -114,6 +117,7 @@ type Req = {
   extra: boolean;
   description: string;
   feasibility: string;
+  follow_up?: string;
   hours: number;
   source: string;
   before: string;
@@ -169,17 +173,53 @@ const token = (localStorage.atlas ||= Array.from(
   (x) => x.toString(16).padStart(2, "0"),
 ).join(""));
 let admin = "";
+let instance = "";
+const recoverySlot = "atlas.snapshot.v1";
+let recoveryMessage = "";
+let backupBlocked = false;
+type Snapshot = { enabled: boolean; capsule?: string; saved?: number };
+async function recoverWorkspace() {
+  const capsule = localStorage.getItem(recoverySlot);
+  if (!capsule) return;
+  try {
+    const status = await api<{ restored: boolean }>("workspace/recover", {
+      capsule,
+    });
+    if (status.restored)
+      recoveryMessage =
+        "Your workspace was recovered on this device. Automatic simulation is paused.";
+  } catch {
+    backupBlocked = true;
+    recoveryMessage =
+      "Saved data could not be restored. Your last backup is preserved. Reload to retry.";
+  }
+}
+async function checkpoint() {
+  if (backupBlocked) return;
+  try {
+    const backup = await api<Snapshot>("workspace/snapshot");
+    if (backup.capsule) {
+      localStorage.setItem(recoverySlot, backup.capsule);
+      localStorage.setItem("atlas.saved", String(backup.saved));
+    }
+  } catch {
+    recoveryMessage =
+      "The server saved your changes, but browser backup failed. Export your work from Settings.";
+  }
+}
 async function api<T>(path: string, body?: unknown): Promise<T> {
   const r = await fetch("/api/" + path, {
     method: body ? "POST" : "GET",
     headers: {
       "X-Workspace": token,
+      ...(instance ? { "X-Instance": instance } : {}),
       "X-Admin": admin,
       "X-Live": admin ? "true" : "false",
       "Content-Type": "application/json",
     },
     body: body ? JSON.stringify(body) : undefined,
   });
+  instance ||= r.headers.get("X-Instance") || "";
   if (!r.ok) {
     const d = await r.json().catch(() => ({}));
     throw Error(
@@ -188,6 +228,7 @@ async function api<T>(path: string, body?: unknown): Promise<T> {
         : d.detail?.[0]?.msg || "Request failed. Check the service and retry.",
     );
   }
+  if (body && !path.startsWith("workspace/")) await checkpoint();
   return path.endsWith("/pdf") ? (r.blob() as Promise<T>) : r.json();
 }
 function save(file: string, data: Blob) {
@@ -256,7 +297,7 @@ function App() {
     [health, H] = useState<Health>(),
     [stats, S] = useState<Stats>(),
     [review, R] = useState<Esc[]>([]),
-    [err, E] = useState(""),
+    [err, E] = useState(recoveryMessage),
     [busy, B] = useState(""),
     [nonce, N] = useState(0);
   function go(i: number) {
@@ -274,6 +315,7 @@ function App() {
     E("");
     try {
       await fn();
+      if (recoveryMessage) E(recoveryMessage);
       update();
     } catch (e) {
       E((e as Error).message);
@@ -378,7 +420,13 @@ function App() {
         {err && (
           <div className="error" role="alert">
             {err}
-            <button onClick={() => E("")}>
+            <button
+              aria-label="Dismiss"
+              onClick={() => {
+                recoveryMessage = "";
+                E("");
+              }}
+            >
               <X />
             </button>
           </div>
@@ -411,6 +459,8 @@ function Brain({ run, go, stats, err }: Props) {
     [hist, J] = useState<Chat[]>([]),
     [drawer, D] = useState(""),
     [articles, A] = useState<Source[]>([]),
+    [offset, move] = useState(0),
+    [loading, setLoading] = useState(false),
     [search, F] = useState("");
   async function ask(text: string) {
     if (!text.trim()) return;
@@ -431,11 +481,35 @@ function Brain({ run, go, stats, err }: Props) {
       api<Chat[]>("knowledge/history")
         .then(J)
         .catch((e) => err(e.message));
-    else
-      api<Source[]>("knowledge/articles?limit=100")
-        .then(A)
-        .catch((e) => err(e.message));
+    move(0);
   }
+  useEffect(() => {
+    if (drawer !== "articles") return;
+    setLoading(true);
+    let active = true;
+    const timer = setTimeout(() => {
+      const params = new URLSearchParams({
+        q: search,
+        include_catalog: "true",
+        offset: String(offset),
+        limit: "21",
+      });
+      api<Source[]>("knowledge/articles?" + params)
+        .then((rows) => {
+          if (active) A(rows);
+        })
+        .catch((e) => {
+          if (active) err(e.message);
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    }, 220);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [drawer, search, offset]);
   return (
     <>
       <div className="row wrap">
@@ -473,9 +547,17 @@ function Brain({ run, go, stats, err }: Props) {
                 </button>
               </div>
               <input
-                placeholder="Search this list"
+                placeholder={
+                  drawer === "articles"
+                    ? "Search all article titles and folders"
+                    : "Search this list"
+                }
+                maxLength={160}
                 value={search}
-                onChange={(e) => F(e.target.value)}
+                onChange={(e) => {
+                  move(0);
+                  F(e.target.value);
+                }}
               />
               {drawer === "history" ? (
                 hist.length ? (
@@ -499,24 +581,49 @@ function Brain({ run, go, stats, err }: Props) {
                 ) : (
                   <p>Your questions will appear here.</p>
                 )
+              ) : loading ? (
+                <small>Searching the catalog…</small>
               ) : (
-                articles
-                  .filter((a) =>
-                    (a.title + a.category + a.folder)
-                      .toLowerCase()
-                      .includes(search.toLowerCase()),
-                  )
-                  .map((a) => (
+                <>
+                  <div className="row wrap">
+                    <small>Source catalog · Page {1 + offset / 20}</small>
+                    <div className="grow" />
+                    <button
+                      className="outline"
+                      disabled={!offset}
+                      onClick={() => move(offset - 20)}
+                    >
+                      Previous
+                    </button>
+                    <button
+                      className="outline"
+                      disabled={articles.length < 21}
+                      onClick={() => move(offset + 20)}
+                    >
+                      Next
+                    </button>
+                  </div>
+                  {!articles.length && (
+                    <small>No articles found. Try a different term.</small>
+                  )}
+                  {articles.slice(0, 20).map((a) => (
                     <a
                       key={a.url}
                       href={a.url}
                       rel="noreferrer"
                       target="_blank"
+                      className="listitem"
                     >
-                      {a.title}
+                      <span>
+                        {a.title}
+                        <small>
+                          {a.category} · {a.folder}
+                        </small>
+                      </span>
                       <ArrowUpRight />
                     </a>
-                  ))
+                  ))}
+                </>
               )}
             </div>
           ) : (
@@ -675,6 +782,10 @@ function Inbox({ run, err, nonce, go }: Props) {
           m.id.startsWith("custom") && a.findIndex((x) => x.id === m.id) === i,
       ),
   ];
+  const owned = items.filter(
+    (m) => m.id.startsWith("import-") || m.id.startsWith("custom"),
+  );
+  const unique = new Set(owned.map((m) => m.body.trim().toLowerCase())).size;
   const mail = items.find((m) => m.id === id) || custom;
   const past = data.history.filter((h) => h.mail.id === mail.id);
   const done = past.some((h) =>
@@ -731,6 +842,21 @@ function Inbox({ run, err, nonce, go }: Props) {
       <div className="row wrap">
         <h1>Inbox Agent</h1>
         <div className="grow" />
+        {owned.length > 0 && (
+          <button
+            className="outline"
+            onClick={() =>
+              save(
+                "workspace-emails.json",
+                new Blob([JSON.stringify(owned, null, 2)], {
+                  type: "application/json",
+                }),
+              )
+            }
+          >
+            <Download /> Export emails
+          </button>
+        )}
         <label className="outline">
           Import JSON
           <input
@@ -770,6 +896,7 @@ function Inbox({ run, err, nonce, go }: Props) {
             <Mail />
             Inbox · {items.length}
           </h3>
+          <small>Workspace emails · {unique} distinct messages</small>
           <button
             className="outline full"
             onClick={() =>
@@ -820,19 +947,46 @@ function Inbox({ run, err, nonce, go }: Props) {
               </>
             ) : (
               <>
-                <h2>Try an incoming email</h2>
+                <h2>New message</h2>
+                <small>
+                  Write a fictional email. Save it for later or generate a reply
+                  immediately.
+                </small>
                 <input
+                  value={custom.name}
                   placeholder="Sender name"
                   onChange={(e) => M({ ...custom, name: e.target.value })}
                 />
                 <input
+                  value={custom.subject}
                   placeholder="Subject"
                   onChange={(e) => M({ ...custom, subject: e.target.value })}
                 />
                 <textarea
+                  value={custom.body}
                   placeholder="Message · fictional data only"
                   onChange={(e) => M({ ...custom, body: e.target.value })}
                 />
+                <button
+                  className="outline"
+                  disabled={
+                    !custom.name.trim() ||
+                    !custom.subject.trim() ||
+                    custom.body.trim().length < 3
+                  }
+                  onClick={() =>
+                    run("Saving message", async () => {
+                      const result = await api<{ ids: string[] }>(
+                        "inbox/import",
+                        [custom],
+                      );
+                      select(result.ids[0]);
+                      P("Message saved to your workspace.");
+                    })
+                  }
+                >
+                  Save email
+                </button>
               </>
             )}
             {!done && (
@@ -967,7 +1121,9 @@ function Builder({ run, err, nonce }: Props) {
       .then(P)
       .catch((e) => err(e.message));
   }, [nonce]);
-  const base = past.find((p) => p.approved && p.project === project);
+  const base = past
+    .filter((p) => p.approved && p.project === project)
+    .sort((a, b) => b.version - a.version)[0];
   const d = current;
   return (
     <>
@@ -977,7 +1133,14 @@ function Builder({ run, err, nonce }: Props) {
         <select
           aria-label="Version history"
           value={d?.id || ""}
-          onChange={(e) => C(past.find((p) => p.id === e.target.value))}
+          onChange={(e) => {
+            const selected = past.find((p) => p.id === e.target.value);
+            if (selected) {
+              J(selected.project);
+              T(selected.transcript);
+            }
+            C(selected);
+          }}
         >
           <option value="">Version history</option>
           {past.map((p) => (
@@ -994,20 +1157,49 @@ function Builder({ run, err, nonce }: Props) {
             <div className="grow" />
             <label className="outline">
               <FileText />
-              Upload .txt
+              Upload transcript
               <input
                 type="file"
-                accept=".txt"
+                accept=".txt,.vtt,.srt"
                 hidden
                 onChange={async (e) => {
                   const f = e.target.files?.[0];
-                  if (f) T(await f.text());
+                  if (f) {
+                    e.target.value = "";
+                    if (f.size > 600000)
+                      return err("Choose a transcript smaller than 600 KB.");
+                    const raw = await f.text();
+                    const clean = /\.(srt|vtt)$/i.test(f.name)
+                      ? raw
+                          .replace(/\r/g, "")
+                          .split("\n")
+                          .filter(
+                            (line) =>
+                              !/^\s*(WEBVTT|\d+$)/i.test(line) &&
+                              !line.includes("-->"),
+                          )
+                          .map((line) =>
+                            line
+                              .replace(/<v\s+([^>]+)>/g, "$1: ")
+                              .replace(/<[^>]+>/g, "")
+                              .trim(),
+                          )
+                          .filter(Boolean)
+                          .join("\n")
+                      : raw;
+                    if (clean.length > 120000)
+                      return err(
+                        "Split this transcript into parts of up to 120,000 characters.",
+                      );
+                    C(undefined);
+                    T(clean);
+                  }
                 }}
               />
             </label>
           </div>
           <small>
-            Try a synthetic meeting or paste your own fictional example. Approve
+            Upload TXT, SRT or VTT, paste a transcript or try a sample. Approve
             A before running the follow-up.
           </small>
           <div className="row wrap">
@@ -1027,13 +1219,19 @@ function Builder({ run, err, nonce }: Props) {
             aria-label="Project"
             placeholder="Project name"
             value={project}
-            onChange={(e) => J(e.target.value)}
+            onChange={(e) => {
+              J(e.target.value);
+              C(undefined);
+            }}
           />
           <textarea
             aria-label="Transcript"
             rows={6}
             value={transcript}
-            onChange={(e) => T(e.target.value)}
+            onChange={(e) => {
+              T(e.target.value);
+              C(undefined);
+            }}
           />
           <div className="row wrap">
             <small>
@@ -1121,6 +1319,7 @@ function Builder({ run, err, nonce }: Props) {
                 <small>{r.source}</small>
                 <Evidence sources={r.sources} />
                 <p>{r.acceptance}</p>
+                {r.follow_up && <p className="hint">{r.follow_up}</p>}
                 <div className="table">
                   <table>
                     <thead>
@@ -1270,7 +1469,19 @@ function Queue({ review, run, nonce, err }: Props) {
 }
 function Results({ err }: Props) {
   const [data, L] = useState<Eval>();
+  const [reviews, setReviews] = useState<Draft[]>([]);
   useEffect(() => {
+    api<MailData>("inbox/list")
+      .then((d) =>
+        setReviews(
+          d.history.filter((h) =>
+            ["Approve", "Reject", "Replace", "Escalate"].includes(
+              h.decision || "",
+            ),
+          ),
+        ),
+      )
+      .catch((e) => err(e.message));
     api<Eval>("evaluations")
       .then(L)
       .catch((e) => err(e.message));
@@ -1303,6 +1514,79 @@ function Results({ err }: Props) {
               )}
             </div>
           ))}
+        </div>
+        <div className="panel stack">
+          <h2>Workspace feedback</h2>
+          <small>
+            Manual decisions from the latest 200 drafts. Automatic simulation is
+            excluded.
+          </small>
+          {!reviews.length && (
+            <p>Review an inbox reply to see how often drafts need editing.</p>
+          )}
+          {reviews.length > 0 && (
+            <>
+              <div className="summary">
+                <div>
+                  <small>Reviewed</small>
+                  <h2>{reviews.length}</h2>
+                </div>
+                <div>
+                  <small>Approved as written</small>
+                  <h2>
+                    {
+                      reviews.filter(
+                        (h) => h.decision === "Approve" && h.text === h.sent,
+                      ).length
+                    }
+                  </h2>
+                </div>
+                <div>
+                  <small>Edited or replaced</small>
+                  <h2>
+                    {
+                      reviews.filter(
+                        (h) =>
+                          h.decision === "Replace" ||
+                          (h.decision === "Approve" && h.text !== h.sent),
+                      ).length
+                    }
+                  </h2>
+                </div>
+              </div>
+              {Array.from(new Set(reviews.map((h) => h.kind))).map((kind) => {
+                const same = reviews.filter((h) => h.kind === kind);
+                const edits = same.filter(
+                  (h) =>
+                    ["Approve", "Replace"].includes(h.decision || "") &&
+                    h.text !== h.sent &&
+                    h.reason?.trim().toLowerCase() === "too long",
+                );
+                return (
+                  <p key={kind}>
+                    {kind} · {same.length} reviewed · {edits.length} length
+                    corrections ·{" "}
+                    {edits.length >= 2
+                      ? "Shorter v2 replies enabled"
+                      : "Default length"}
+                  </p>
+                );
+              })}
+              <button
+                className="outline"
+                onClick={() =>
+                  save(
+                    "review-history.json",
+                    new Blob([JSON.stringify(reviews, null, 2)], {
+                      type: "application/json",
+                    }),
+                  )
+                }
+              >
+                <Download /> Export review history
+              </button>
+            </>
+          )}
         </div>
         <div className="hint">
           <h3>Live Claude comparison</h3>
@@ -1350,10 +1634,71 @@ function Settings({ health, stats, run, nonce }: Props) {
           </a>
         </div>
         <div className="panel stack">
+          <h3>Workspace recovery</h3>
+          <p>
+            {localStorage.getItem(recoverySlot)
+              ? "Last encrypted browser copy · " +
+                new Date(
+                  Number(localStorage.getItem("atlas.saved")) * 1000,
+                ).toLocaleString()
+              : "No browser backup saved yet."}
+          </p>
+          <small>
+            On this demo, return in the same browser after a restart to restore
+            saved work into an empty workspace. Clearing site data removes your
+            copy. Download a readable archive before switching devices.
+          </small>
+          <button
+            className="outline"
+            onClick={() =>
+              run("Preparing your archive", async () => {
+                const [scopes, inbox, expert, chat] = await Promise.all([
+                  api<Scope[]>("scope"),
+                  api<MailData>("inbox/list"),
+                  api<Esc[]>("knowledge/escalations"),
+                  api<Chat[]>("knowledge/history"),
+                ]);
+                save(
+                  "atlas-workspace.json",
+                  new Blob(
+                    [
+                      JSON.stringify(
+                        {
+                          exported: new Date().toISOString(),
+                          scopes,
+                          emails: inbox.samples.filter((m) =>
+                            m.id.startsWith("import-"),
+                          ),
+                          reviews: inbox.history,
+                          counts: inbox.counts,
+                          expert,
+                          chat,
+                        },
+                        null,
+                        2,
+                      ),
+                    ],
+                    { type: "application/json" },
+                  ),
+                );
+              })
+            }
+          >
+            <Download /> Export recent work
+          </button>
+        </div>
+        <div className="panel stack">
           <h3>Knowledge sync</h3>
           <p>
             {stats?.ingestion.status} · {stats?.ingestion.checked ?? 0} pages
             checked · {stats?.ingestion.failed ?? 0} failed
+            {stats?.ingestion.image_attempts !== undefined && (
+              <small>
+                Image text extracted from {stats.ingestion.ocr} of{" "}
+                {stats.ingestion.image_attempts} attempts ·{" "}
+                {stats.ingestion.unreadable} unreadable
+              </small>
+            )}
           </p>
           <small>
             {health?.daily
@@ -1418,4 +1763,11 @@ function Settings({ health, stats, run, nonce }: Props) {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+const root = createRoot(document.getElementById("root")!);
+if (localStorage.getItem(recoverySlot))
+  root.render(
+    <main className="page">
+      <p>Opening your saved workspace…</p>
+    </main>,
+  );
+recoverWorkspace().finally(() => root.render(<App />));

@@ -32,7 +32,7 @@ with sync_playwright() as pw:
             else None
         ),
     )
-    page.set_default_timeout(12000)
+    page.set_default_timeout(50000 if base.startswith("https") else 12000)
     page.goto(base, wait_until="domcontentloaded", timeout=105000)
 
     def shot(name):
@@ -58,6 +58,11 @@ with sync_playwright() as pw:
     try:
         see("Browse sources")
         shot("home")
+        click("Browse sources")
+        page.get_by_placeholder("Search all article titles and folders").fill("radius")
+        page.locator("a.listitem").first.wait_for()
+        assert "radius" in page.locator("a.listitem").first.inner_text().lower()
+        click("New chat")
         for w in [375, 768, 1024, 1440]:
             page.set_viewport_size(dict(width=w, height=850))
             overflow()
@@ -90,8 +95,31 @@ with sync_playwright() as pw:
         shot("inbox")
         click("Approve & simulate send")
         see("Simulated delivery recorded")
+        click("New email")
+        page.get_by_placeholder("Sender name").fill("Robin")
+        page.get_by_placeholder("Subject", exact=True).fill("Check my radius")
+        page.get_by_placeholder("Message · fictional data only").fill(
+            "Can I change my search radius?"
+        )
+        click("Save email")
+        see("Message saved")
+        see("1 distinct messages")
+        with page.expect_download() as info:
+            click("Export emails")
+        assert b"Check my radius" in info.value.path().read_bytes()
         click("Scope Builder")
         see("A · Directory discovery")
+        page.locator('input[type="file"]').set_input_files(
+            {
+                "name": "meeting.vtt",
+                "mimeType": "text/vtt",
+                "buffer": b"WEBVTT\n\n00:00:01.000 --> 00:00:03.500\n<v Client>Add a logo.</v>",
+            }
+        )
+        page.wait_for_function(
+            "document.querySelector('textarea').value === 'Client: Add a logo.'"
+        )
+        click("A · Directory discovery")
         click("Build scope")
         see("Approve scope")
         shot("scope")
@@ -115,11 +143,19 @@ with sync_playwright() as pw:
             overflow()
         click("Evaluations")
         see("Regression results")
+        see("Workspace feedback")
+        see("Edited or replaced")
         shot("evaluations")
         click("Settings")
         see("Workspace activity")
+        with page.expect_download() as info:
+            click("Export recent work")
+        assert b"Check my radius" in info.value.path().read_bytes()
         page.reload()
         see("Workspace activity")
+        see("Last encrypted browser copy")
+        click("Inbox Agent")
+        see("Check my radius")
         assert not errors, errors
         print("Browser workflows passed")
     except Exception:

@@ -203,3 +203,26 @@ def test_import(client):
     ]
     assert client.post("inbox/import", json=incoming).json()["count"] == 1
     assert client.get("inbox/list").json()["samples"][0]["id"].startswith("import-")
+
+
+def test_compound_requests(client):
+    scope = post(
+        client,
+        "scope",
+        project="Shop",
+        transcript="Client: Update the checkout and connect Stripe, send order notifications.",
+    )
+    assert [r["topic"] for r in scope["requirements"]] == [
+        "checkout",
+        "payment",
+        "notice",
+    ]
+    assert "merchant regions" in scope["requirements"][1]["follow_up"]
+
+
+def test_article_search(client):
+    response = client.get(
+        "knowledge/articles", params={"q": "DEFAULT radius", "include_catalog": True}
+    ).json()
+    assert any(row["id"] == "5000682672" for row in response)
+    assert not client.get("knowledge/articles", params={"q": "saturn rings"}).json()

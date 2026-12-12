@@ -1,6 +1,8 @@
 #!/bin/bash
 set -eu
 export REQUESTS_PER_MINUTE=900 DATA_DIR="$(mktemp -d)" DAILY_LIMIT=0 USE_CATALOG=0 DATABASE_URL="" ADMIN_TOKEN="" ANTHROPIC_API_KEY=""
+export RECOVERY_KEY="$(python -c 'import secrets;print(secrets.token_hex(32))')"
+export ATLAS_TEST_DB=1
 bash scripts/start.sh &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT

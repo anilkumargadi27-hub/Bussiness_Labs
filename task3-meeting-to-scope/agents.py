@@ -67,7 +67,11 @@ def extract(part):
     for line, raw in part:
         text = re.sub(r"^(?:\[[\d:]+\]\s*)?[^:]{1,70}:\s*", "", raw).strip()
         consultant = bool(re.search(r"consultant:|developer:", raw, re.I))
-        for s in re.split(r"(?<=[.?!])\s+|;\s*", text):
+        for s in re.split(
+            r"(?<=[.?!])\s+|;\s*|(?:,\s*|\s+and\s+)(?=(?:add|remove|enable|change|connect|drop|show|send|update|modify|set|include)\b)",
+            text,
+            flags=re.I,
+        ):
             if len(s) < 4:
                 continue
             verb = "request"
@@ -86,7 +90,7 @@ def extract(part):
             elif re.search(r"\bbudget|constraint|cannot exceed", s, re.I):
                 verb = "constraint"
             elif not re.search(
-                r"need|would|should|want|add|change|make|build|use |integrat|show|send|display|connect|update|set |create|improve|must|enable|allow|include|require|implement|support|provide|design|replace|increase|develop",
+                r"need|would|should|want|add|change|modify|make|build|use |integrat|show|send|display|connect|update|set |create|improve|must|enable|allow|include|require|implement|support|provide|design|replace|increase|develop",
                 s,
                 re.I,
             ):
@@ -173,6 +177,10 @@ async def check(client, row, headers):
     return dict(
         **row,
         feasibility=level,
+        follow_up={
+            "payment": "Which currencies, merchant regions and payment methods must the provider support?",
+            "notice": "Which events should trigger notifications, and who receives them?",
+        }.get(row["topic"]),
         sources=kb["sources"],
         evidence=kb["answer"],
         request_id=kb["id"],

@@ -64,11 +64,13 @@ createServer(async (req, res) => {
     }
     if (req.url === "/import") {
       const mails = z.array(Mail).min(1).max(100).parse(body);
+      const ids: string[] = [];
       const insert = db.prepare("INSERT INTO imports VALUES(?,?,?)");
       db.exec("BEGIN IMMEDIATE");
       try {
         for (const item of mails) {
           const id = "import-" + randomUUID();
+          ids.push(id);
           insert.run(space, id, JSON.stringify({ ...item, id }));
         }
         db.exec("COMMIT");
@@ -76,7 +78,7 @@ createServer(async (req, res) => {
         db.exec("ROLLBACK");
         throw e;
       }
-      return send({ count: mails.length });
+      return send({ count: mails.length, ids });
     }
     if (req.url === "/list")
       return send({
@@ -101,7 +103,11 @@ createServer(async (req, res) => {
     if (req.url === "/draft") {
       const input = RequestData.parse(body);
       const context = all.find(
-        (h) => h.mail.thread && h.mail.thread === input.mail.thread && h.sent,
+        (h) =>
+          h.mail.thread &&
+          h.mail.thread === input.mail.thread &&
+          ["Approve", "Replace", "Automatic"].includes(String(h.decision)) &&
+          h.sent,
       );
       const kind = classify(input.mail.subject + " " + input.mail.body).kind;
       if (
@@ -113,7 +119,7 @@ createServer(async (req, res) => {
       const short =
         all.filter(
           (h) =>
-            h.reason === "Too long" &&
+            String(h.reason).trim().toLowerCase() === "too long" &&
             h.kind === kind &&
             (h.decision === "Approve" || h.decision === "Replace") &&
             h.text !== h.sent,

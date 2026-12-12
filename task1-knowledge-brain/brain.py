@@ -40,12 +40,34 @@ def articles(
     limit: int = Query(40, ge=1, le=100),
     category: str = "",
     folder: str = "",
+    q: str = Query("", max_length=160),
+    include_catalog: bool = False,
 ):
+    documents = {d["id"]: d for d in index.docs}
+    if include_catalog and os.getenv("USE_CATALOG") == "1":
+        with transaction() as sql:
+            removed = {
+                row[0]
+                for row in sql(
+                    "SELECT id FROM records WHERE space=? AND kind=? AND payload LIKE ?",
+                    "kb",
+                    "article",
+                    '%"removed": true%',
+                )
+            }
+        for id, doc in catalog.catalog.items():
+            if id not in removed:
+                documents.setdefault(id, doc)
+    terms = q.lower().split()
     return [
         {k: d[k] for k in ["id", "title", "url", "category", "folder"]}
-        for d in index.docs
+        for d in documents.values()
         if (not category or category == d["category"])
         and (not folder or folder == d["folder"])
+        and all(
+            t in " ".join((d["title"], d["category"], d["folder"])).lower()
+            for t in terms
+        )
     ][offset : offset + limit]
 
 
