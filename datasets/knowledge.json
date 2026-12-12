@@ -1,0 +1,438 @@
+[
+  {
+    "id": "5000682672",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682672-how-to-edit-the-default-search-results-radius-for-the-site",
+    "title": "How To Edit The Default Search Results Radius For The Site",
+    "category": "Settings",
+    "folder": "General Settings",
+    "tags": "radius distance miles zip",
+    "chunks": [
+      {
+        "text": "Open Settings → General Settings → Search Settings. Select a radius in miles or kilometers. The documented default is 50. This controls how far from a searched location members appear.",
+        "part": 0,
+        "caption": "The screenshot shows Default Search & Lead Auto-Match Radius beside Strict Postal Code Match.",
+        "image": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12104990006/original/3cioi9Rg2k9NQkopKqdIzO5oJLCoVPGxQQ.png?1644791917"
+      }
+    ]
+  },
+  {
+    "id": "12000103849",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000103849-my-members-search-members-search-filters",
+    "title": "My Members Search Members » Search Filters",
+    "category": "My Members",
+    "folder": "Search Members",
+    "tags": "filters membership category joined date",
+    "chunks": [
+      {
+        "text": "Go to My Members → Search Members. Narrow the list by membership plan, top-level category or joined date range. You can also look up a member by name, ID, URL, token or email.",
+        "part": 0,
+        "caption": "The filters panel includes Verified Status, Login Date Range and Find Duplicates.",
+        "image": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12181027305/original/XY7WGw_wpMFVHEPa4LLVUGKWtLLCcboCSg.png?1782399899"
+      }
+    ]
+  },
+  {
+    "id": "12000078399",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000078399-web-page-builder-how-tables-columns-and-rows-behave-on-mobile-devices",
+    "title": "Web Page Builder: How Tables, Columns and Rows Behave on Mobile Devices",
+    "category": "My Content",
+    "folder": "Web Page Builder",
+    "tags": "mobile columns tables responsive",
+    "chunks": [
+      {
+        "text": "A table in the page builder can appear as separate columns on desktop and stack into a single column on mobile. Check the phone preview before publishing.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000078856",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000078856-setting-up-a-new-stripe-account",
+    "title": "Setting Up A New Stripe Account",
+    "category": "Finance",
+    "folder": "Payment Settings",
+    "tags": "stripe payment account setup",
+    "chunks": [
+      {
+        "text": "Create a Stripe account before adding the gateway credentials in the admin area. Set a card statement descriptor of 5 to 22 characters with at least one letter.",
+        "part": 0,
+        "caption": "The screenshot labels the fields Publishable Key, Secret Key and Statement Descriptor. The key prefixes shown are pk_ and sk_.",
+        "image": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12109136550/original/gE4MNHrgKQukkNrR9xd4-fZanKPm5CLc2Q.png?1652879682"
+      }
+    ]
+  },
+  {
+    "id": "12000077983",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000077983-edit-checkout-pages-add-edit-remove-input-fields",
+    "title": "Edit Checkout Pages: Add, Edit & Remove Input Fields",
+    "category": "Finance",
+    "folder": "General Billing",
+    "tags": "checkout signup fields payment",
+    "chunks": [
+      {
+        "text": "Customize the sign-up form in Toolbox → Form Manager before adjusting checkout inputs. Keep required default fields, as removing them can break sign-up or payment processing.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000049987",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000049987-changing-a-members-password",
+    "title": "Changing a Members Password",
+    "category": "My Members",
+    "folder": "Search Members",
+    "tags": "reset password member login",
+    "chunks": [
+      {
+        "text": "An administrator can set a new password on the member record. A signed-in member can also change it through the Member Dashboard. Never send a password over email.",
+        "part": 0,
+        "caption": "The admin member search includes Account Status, Verified Status and a membership plan selector.",
+        "image": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12181026803/original/jNXwND1YlxgiJIo3j899VW2HimadDHPkHQ.png?1782399421"
+      }
+    ]
+  },
+  {
+    "id": "5000674165",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000674165-how-refunds-work",
+    "title": "How Refunds work",
+    "category": "Finance",
+    "folder": "General Billing",
+    "tags": "refund billing transaction",
+    "chunks": [
+      {
+        "text": "An administrator can issue a refund for a site transaction through Billing. Confirm the processor's conditions with the payment merchant before making a commitment.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000045051",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045051-design-settings-logo-designer",
+    "title": "Design Settings » Logo Designer",
+    "category": "Settings",
+    "folder": "Design Settings",
+    "tags": "logo slogan brand upload image",
+    "chunks": [
+      {
+        "text": "Open Settings → Design Settings → Logo Designer to style the text logo. Uploading a Website Logo under General Settings → Brand Images replaces the designed logo and slogan. Include any slogan in the uploaded image.",
+        "part": 0,
+        "caption": "The panel includes Logo Title Color, Logo Slogan Color, Logo Font Family, Logo Font Size and Display Logo Icon.",
+        "image": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12134097390/original/HSeZrrDkhgbySqq3_age46POCCwNybpKCA.png?1699391345"
+      }
+    ]
+  },
+  {
+    "id": "12000003538",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000003538-managing-and-editing-email-templates",
+    "title": "Managing and Editing Email Templates",
+    "category": "Emails",
+    "folder": "Email Templates",
+    "tags": "edit email templates",
+    "chunks": [
+      {
+        "text": "Open Emails → Email Templates in the admin area. Search by keyword, select the template and review its wording before saving a customization.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000034716",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000034716-toolbox-menu-manager",
+    "title": "Toolbox » Menu Manager",
+    "category": "Toolbox",
+    "folder": "Menu Manager",
+    "tags": "menu header footer navigation",
+    "chunks": [
+      {
+        "text": "Open Toolbox → Menu Manager. The default menus include a main header menu. Choose the menu corresponding to the part of the site you want to update.",
+        "part": 0,
+        "caption": "The screenshot lists Footer Menu under Default Menus and displays a Shortcode column.",
+        "image": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12124075562/original/nQaepMMpbnaDVvUwBo6bSbymaunlTPVRLg.png?1681491698"
+      }
+    ]
+  },
+  {
+    "id": "12000015920",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000015920-setting-up-paypal-express-standard-free-as-the-payment-gateway",
+    "title": "Setting Up PayPal Express/Standard (Free) As The Payment Gateway",
+    "category": "Finance",
+    "folder": "Payment Settings",
+    "tags": "paypal express standard gateway",
+    "chunks": [
+      {
+        "text": "Review the differences between Stripe and PayPal before configuring PayPal Express or Standard. Brilliant Directories recommends Stripe for this use case.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000032881",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000032881-easy-coupon-codes",
+    "title": "Easy Coupon Codes",
+    "category": "Add-On Documentation",
+    "folder": "Easy Coupon Codes",
+    "tags": "discount coupon expiry",
+    "chunks": [
+      {
+        "text": "The Easy Coupon Codes add-on supports percentage and fixed-value discounts at sign-up. Set start and expiration dates and track usage for active codes.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "5000568062",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000568062-mandatory-fields-for-member-imports",
+    "title": "Mandatory Fields For Member Imports",
+    "category": "My Members",
+    "folder": "Import Members",
+    "tags": "mandatory import csv name company",
+    "chunks": [
+      {
+        "text": "Include the name or company field in member imports. You can supply both. Check listing_type and country_code as well. The listing type controls which name appears in results.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "5000682659",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682659-google-sitemap-generator",
+    "title": "Google Sitemap Generator",
+    "category": "Add-On Documentation",
+    "folder": "Google Sitemap Generator",
+    "tags": "sitemap SEO XML indexing",
+    "chunks": [
+      {
+        "text": "The Google Sitemap Generator add-on produces XML sitemaps that help search engines discover membership pages.",
+        "part": 0,
+        "caption": "The screenshot shows a Generate Sitemap control.",
+        "image": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12188303328/original/FAB71BOTBFBGQzxUH_K1tuGWTl4kM7cwnQ.png?1794424466"
+      }
+    ]
+  },
+  {
+    "id": "12000052778",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000052778-google-map-search-results",
+    "title": "Google Map Search Results",
+    "category": "Add-On Documentation",
+    "folder": "Google Map Search Results",
+    "tags": "google map interactive results",
+    "chunks": [
+      {
+        "text": "The Google Map Search Results add-on can display front-end search results on an interactive Google map.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000040224",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000040224-how-to-send-sms-notifications-to-members-when-they-receive-a-lead",
+    "title": "How To Send SMS Notifications To Members When They Receive a Lead",
+    "category": "Interactions",
+    "folder": "Member Leads",
+    "tags": "sms notifications leads text messages",
+    "chunks": [
+      {
+        "text": "Lead matches trigger email by default. For SMS alerts, enable Automatic Lead Matching and configure a third-party email-to-SMS provider.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000009368",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000009368-toolbox-forms-inbox-contact-us-form",
+    "title": "Toolbox » Forms Inbox » Contact Us Form",
+    "category": "Emails",
+    "folder": "Forms Inbox",
+    "tags": "contact us messages form submissions",
+    "chunks": [
+      {
+        "text": "Visitors can use /about/contact to reach the administrator. Read their messages under Emails → Forms Inbox. Configure the form’s email notifications to alert additional recipients.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000024824",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000024824-how-to-change-search-results-sorting-options",
+    "title": "How to Change Search Results Sorting Options",
+    "category": "My Content",
+    "folder": "Edit Post Settings",
+    "tags": "sorting search result post order",
+    "chunks": [
+      {
+        "text": "Open My Content → Edit Post Settings, edit the relevant post type, then open Search Results Design and expand Additional Settings to adjust the sorting options.",
+        "part": 0,
+        "caption": "The screenshot shows Edit Post Types and the My Content navigation.",
+        "image": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12127318949/original/ERDYTOtTkiG3rq5oOXTGbjXWwJImC6bomg.png?1687449815"
+      }
+    ]
+  },
+  {
+    "id": "12000046627",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000046627-design-settings-search-results-pages",
+    "title": "Design Settings » Search Results Pages",
+    "category": "Settings",
+    "folder": "Design Settings",
+    "tags": "design results appearance",
+    "chunks": [
+      {
+        "text": "For search page appearance, open Settings → Design Settings → General → Search Results Pages.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000080237",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000080237-getting-stripe-credentials-existing-account",
+    "title": "Getting Stripe Credentials - Existing Account",
+    "category": "Finance",
+    "folder": "Payment Settings",
+    "tags": "existing Stripe credentials publishable keys",
+    "chunks": [
+      {
+        "text": "For an existing Stripe account, use Finance → Payment Settings → Stripe in the admin area. Supply the publishable and secret keys there. Keep credentials out of support messages.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000000238",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000000238-recommended-image-sizes-homepage-background-image-profile-image-logo-image-",
+    "title": "Recommended Image Sizes (Homepage Background Image, Profile Image, Logo Image)",
+    "category": "Developer Hub",
+    "folder": "Image Settings",
+    "tags": "homepage background image size pixels",
+    "chunks": [
+      {
+        "text": "The recommended homepage background range runs from 700 × 250 to 1400 × 400 pixels. Choose an image that suits your visitors’ device mix.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000108611",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000108611-installing-google-analytics-tracking-code",
+    "title": "Installing Google Analytics Tracking Code",
+    "category": "Developer Hub",
+    "folder": "Quick FAQ",
+    "tags": "analytics tracking GA4",
+    "chunks": [
+      {
+        "text": "For an initial installation, copy the Google Analytics 4 measurement ID into General Settings.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000005145",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000005145-website-notifications-activity-tracker",
+    "title": "Website Notifications / Activity Tracker",
+    "category": "Add-On Documentation",
+    "folder": "Admin Activity Tracking",
+    "tags": "activity tracker admin history",
+    "chunks": [
+      {
+        "text": "The Admin Activity Tracking add-on extends the default admin activity log. Check the existing log before choosing the upgrade.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000052777",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000052777-grid-view-search-results",
+    "title": "Grid View Search Results",
+    "category": "Add-On Documentation",
+    "folder": "Grid View Search Results",
+    "tags": "grid mosaic results responsive",
+    "chunks": [
+      {
+        "text": "Enable the Grid View Search Results add-on for a responsive mosaic of front-end results.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000043160",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000043160-stripe-or-paypal-express-standard-",
+    "title": "Stripe or PayPal Express/Standard?",
+    "category": "Finance",
+    "folder": "Payment Settings",
+    "tags": "paypal versus stripe gateway",
+    "chunks": [
+      {
+        "text": "Stripe keeps payment on the site. PayPal Express and Standard take the customer off-site. Brilliant Directories recommends Stripe.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000045575",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000045575-emails-email-templates-new-email-template",
+    "title": "Emails » Email Templates » New Email Template",
+    "category": "Emails",
+    "folder": "Email Templates",
+    "tags": "create email template blank",
+    "chunks": [
+      {
+        "text": "Open Emails → Email Templates and select New Email Template. Start with a subject line in the blank editor and save the message for reuse.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "5000662041",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000662041-how-search-result-ordering-and-distance-sorting-work",
+    "title": "How Search Result Ordering and Distance Sorting Work",
+    "category": "My Members",
+    "folder": "Search Members",
+    "tags": "state distance sort country location",
+    "chunks": [
+      {
+        "text": "Use a city, street address or postal code for distance sorting. A state, country, province or county does not resolve to the precise point required for distance ordering.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000076388",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000076388-edit-form-settings-email-notifications",
+    "title": "Edit Form Settings » Email Notifications",
+    "category": "Toolbox",
+    "folder": "Form Manager",
+    "tags": "form notification submission email",
+    "chunks": [
+      {
+        "text": "Open the form settings and review Email Notifications to control messages sent to administrators and users after submission.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000035436",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000035436-insta-load-search-results",
+    "title": "Insta-Load Search Results",
+    "category": "Add-On Documentation",
+    "folder": "Insta-Load Search Results",
+    "tags": "lazy load instant results faster",
+    "chunks": [
+      {
+        "text": "The Insta-Load Search Results add-on loads additional results without forcing visitors to open another page.",
+        "part": 0
+      }
+    ]
+  },
+  {
+    "id": "12000008202",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000008202-how-to-turn-the-brilliant-directories-directory-website-into-a-mobile-application-for-apple-android",
+    "title": "How to Turn The Brilliant Directories Directory Website into a Mobile Application for Apple & Android",
+    "category": "Get Started Here",
+    "folder": "Common Questions & Troubleshooting",
+    "tags": "mobile application apple android",
+    "chunks": [
+      {
+        "text": "The mobile application guide describes using third-party no-code platforms to convert a directory website into an app.",
+        "part": 0
+      }
+    ]
+  }
+]
