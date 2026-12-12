@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: business-labs-ai-consultant
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: commit
+    healthCheckPath: /api/health
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DAILY_LIMIT
+        value: "40"
+      - key: IMAGE_LIMIT
+        value: "1"

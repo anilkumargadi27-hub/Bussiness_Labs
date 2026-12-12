@@ -1,0 +1,19 @@
+services:
+  consultant:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      PORT: 8000
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-6}
+      DATABASE_URL: ${DATABASE_URL:-}
+      DAILY_LIMIT: ${DAILY_LIMIT:-0}
+    volumes: ["consultant:/app/data"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+volumes:
+  consultant:
