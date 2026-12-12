@@ -2,13 +2,16 @@ import { createServer } from "node:http";
 import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
 import { readFileSync, mkdirSync } from "node:fs";
-import { draft, RequestData, Review, streak } from "./logic.ts";
-import { ZodError } from "zod";
+import { draft, RequestData, Review, streak, Mail, classify } from "./logic.ts";
+import { z, ZodError } from "zod";
 const root = process.env.DATA_DIR || "data";
 mkdirSync(root, { recursive: true });
 const db = new DatabaseSync(root + "/inbox.db");
 db.exec(
   "CREATE TABLE IF NOT EXISTS drafts(space TEXT, id TEXT PRIMARY KEY, mail TEXT, body TEXT, decision TEXT, sent TEXT, reason TEXT, created INTEGER, reviewed INTEGER, kind TEXT); CREATE INDEX IF NOT EXISTS bymail ON drafts(space,mail); CREATE TABLE IF NOT EXISTS counts(space TEXT,kind TEXT,n INTEGER,PRIMARY KEY(space,kind));CREATE TABLE IF NOT EXISTS deliveries(space TEXT,mail TEXT,PRIMARY KEY(space,mail))",
+);
+db.exec(
+  "CREATE TABLE IF NOT EXISTS imports(space TEXT,id TEXT, item TEXT, PRIMARY KEY(space,id)); CREATE TABLE IF NOT EXISTS options(space TEXT PRIMARY KEY,enabled INTEGER DEFAULT 0)",
 );
 const samples = JSON.parse(readFileSync("datasets/emails.json", "utf8")).map(
   ({ id, name, body, subject, thread, sender }: Record<string, string>) => ({
@@ -48,9 +51,45 @@ createServer(async (req, res) => {
     for await (const part of req) data += part;
     const body = JSON.parse(data || "{}");
     const all = history(space);
+    const enabled = !!db
+      .prepare("SELECT enabled FROM options WHERE space=?")
+      .get(space)?.enabled;
+    if (req.url === "/toggle") {
+      const flag = z.boolean().parse(body.enabled);
+      db.prepare("INSERT OR REPLACE INTO options VALUES (?,?)").run(
+        space,
+        Number(flag),
+      );
+      return send({ enabled: flag });
+    }
+    if (req.url === "/import") {
+      const mails = z.array(Mail).min(1).max(100).parse(body);
+      const insert = db.prepare("INSERT INTO imports VALUES(?,?,?)");
+      db.exec("BEGIN IMMEDIATE");
+      try {
+        for (const item of mails) {
+          const id = "import-" + randomUUID();
+          insert.run(space, id, JSON.stringify({ ...item, id }));
+        }
+        db.exec("COMMIT");
+      } catch (e) {
+        db.exec("ROLLBACK");
+        throw e;
+      }
+      return send({ count: mails.length });
+    }
     if (req.url === "/list")
       return send({
-        samples,
+        enabled,
+        samples: [
+          ...db
+            .prepare(
+              "SELECT item FROM imports WHERE space=? ORDER BY rowid DESC LIMIT 500",
+            )
+            .all(space)
+            .map((r) => JSON.parse(String(r.item))),
+          ...samples,
+        ],
         history: all,
         counts: Object.fromEntries(
           db
@@ -64,9 +103,21 @@ createServer(async (req, res) => {
       const context = all.find(
         (h) => h.mail.thread && h.mail.thread === input.mail.thread && h.sent,
       );
+      const kind = classify(input.mail.subject + " " + input.mail.body).kind;
+      if (
+        db
+          .prepare("SELECT 1 FROM deliveries WHERE space=? AND mail=?")
+          .get(space, input.mail.id)
+      )
+        return send({ detail: "This message has already been handled." }, 409);
       const short =
-        all.filter((h) => h.reason === "Too long" && h.decision === "Approve")
-          .length >= 2;
+        all.filter(
+          (h) =>
+            h.reason === "Too long" &&
+            h.kind === kind &&
+            (h.decision === "Approve" || h.decision === "Replace") &&
+            h.text !== h.sent,
+        ).length >= 2;
       const result = await draft(
         input,
         {
@@ -77,7 +128,27 @@ createServer(async (req, res) => {
         },
         String(context?.sent || ""),
         short,
-      );
+      ).catch((error) => {
+        db.prepare("UPDATE counts SET n=0 WHERE space=? AND kind=?").run(
+          space,
+          kind,
+        );
+        throw error;
+      });
+      if (!result.eligible)
+        db.prepare("UPDATE counts SET n=0 WHERE space=? AND kind=?").run(
+          space,
+          kind,
+        );
+      if (
+        db
+          .prepare("SELECT 1 FROM deliveries WHERE space=? AND mail=?")
+          .get(space, input.mail.id)
+      )
+        return send(
+          { detail: "Message handled while the draft was in progress." },
+          409,
+        );
       const id = randomUUID();
       db.prepare(
         "INSERT INTO drafts(space,id,mail,body,created,kind) VALUES(?,?,?,?,?,?)",
@@ -89,6 +160,33 @@ createServer(async (req, res) => {
         Date.now(),
         result.kind,
       );
+      if (
+        enabled &&
+        result.eligible &&
+        Number(
+          db
+            .prepare("SELECT n FROM counts WHERE space=? AND kind=?")
+            .get(space, result.kind)?.n || 0,
+        ) >= 20 &&
+        db.prepare("SELECT enabled FROM options WHERE space=?").get(space)
+          ?.enabled
+      ) {
+        db.exec("BEGIN IMMEDIATE");
+        try {
+          db.prepare("INSERT INTO deliveries VALUES(?,?)").run(
+            space,
+            result.mail.id,
+          );
+          db.prepare(
+            "UPDATE drafts SET decision='Automatic',sent=?,reviewed=? WHERE id=?",
+          ).run(result.text, Date.now(), id);
+          db.exec("COMMIT");
+        } catch (e) {
+          db.exec("ROLLBACK");
+          throw e;
+        }
+        return send({ ...result, id, decision: "Automatic" });
+      }
       return send({ ...result, id });
     }
     if (req.url === "/review") {

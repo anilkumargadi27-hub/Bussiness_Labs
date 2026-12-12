@@ -53,7 +53,10 @@ export function classify(text: string) {
       /issue|problem|error|fail|broken|missing|cannot|can't|disappear|stopped|not working|isn.t working|unable/i,
     ],
     ["Project", /project|build|develop|custom |redesign|integrat|implement/i],
-    ["How-to", /\b(how|can|where|which|what|why|does|is it|do we|do i|could|when)\b/i],
+    [
+      "How-to",
+      /\b(how|can|where|which|what|why|does|is it|do we|do i|could|when)\b/i,
+    ],
   ];
   const matches = rules
     .filter(([, pattern]) => pattern.test(text))

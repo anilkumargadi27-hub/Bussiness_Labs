@@ -182,3 +182,24 @@ def test_screenshot(client):
     assert (
         r["sources"][0]["image"].startswith("https://") and "Font Family" in r["answer"]
     )
+
+
+def test_auto_control(client):
+    post(client, "inbox/toggle", enabled=True)
+    for i in range(20):
+        d = draft(client, i)
+        assert not d.get("decision")
+        post(client, "inbox/review", id=d["id"], decision="Approve", text=d["text"])
+    assert draft(client, 21)["decision"] == "Automatic"
+    assert not draft(client, 22, "How do I reset a member password?").get("decision")
+    assert not draft(client, 23).get("decision")
+    assert client.get("inbox/list").json()["counts"]["How-to"] == 0
+    assert not post(client, "inbox/toggle", enabled=False)["enabled"]
+
+
+def test_import(client):
+    incoming = [
+        dict(id="m", subject="Questions", name="Alex", body="What is a category?")
+    ]
+    assert client.post("inbox/import", json=incoming).json()["count"] == 1
+    assert client.get("inbox/list").json()["samples"][0]["id"].startswith("import-")

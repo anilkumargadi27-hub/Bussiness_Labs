@@ -102,6 +102,7 @@ type Draft = {
   model: string;
 };
 type MailData = {
+  enabled: boolean;
   samples: MailItem[];
   history: Draft[];
   counts: Record<string, number>;
@@ -677,7 +678,7 @@ function Inbox({ run, err, nonce, go }: Props) {
   const mail = items.find((m) => m.id === id) || custom;
   const past = data.history.filter((h) => h.mail.id === mail.id);
   const done = past.some((h) =>
-    ["Approve", "Replace"].includes(h.decision || ""),
+    ["Approve", "Automatic", "Replace"].includes(h.decision || ""),
   );
   function select(id: string) {
     I(id);
@@ -689,6 +690,12 @@ function Inbox({ run, err, nonce, go }: Props) {
   function generate() {
     run("Checking sources and drafting a reply", async () => {
       const d = await api<Draft>("inbox/draft", { mail, tone, version });
+      if (d.decision === "Automatic") {
+        D(undefined);
+        I(d.mail.id);
+        P("Automatic simulated delivery · review the reply in history.");
+        return;
+      }
       D(d);
       W(d.text);
       P("");
@@ -724,6 +731,23 @@ function Inbox({ run, err, nonce, go }: Props) {
       <div className="row wrap">
         <h1>Inbox Agent</h1>
         <div className="grow" />
+        <label className="outline">
+          Import JSON
+          <input
+            type="file"
+            accept=".json"
+            hidden
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file)
+                run("Importing email examples", async () => {
+                  const list = JSON.parse(await file.text());
+                  const r = await api<{ count: number }>("inbox/import", list);
+                  P(r.count + " examples imported");
+                });
+            }}
+          />
+        </label>
         <button
           className="primary"
           onClick={() => {
@@ -746,6 +770,16 @@ function Inbox({ run, err, nonce, go }: Props) {
             <Mail />
             Inbox · {items.length}
           </h3>
+          <button
+            className="outline full"
+            onClick={() =>
+              run("Updating demo automation", async () => {
+                await api("inbox/toggle", { enabled: !data.enabled });
+              })
+            }
+          >
+            {data.enabled ? "Pause" : "Enable"} auto simulation at 20
+          </button>
           <input
             placeholder="Search sender or subject"
             aria-label="Search mail"

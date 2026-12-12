@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eu
-export DATA_DIR="$(mktemp -d)" DAILY_LIMIT=0 USE_CATALOG=0 DATABASE_URL="" ADMIN_TOKEN="" ANTHROPIC_API_KEY=""
+export REQUESTS_PER_MINUTE=900 DATA_DIR="$(mktemp -d)" DAILY_LIMIT=0 USE_CATALOG=0 DATABASE_URL="" ADMIN_TOKEN="" ANTHROPIC_API_KEY=""
 bash scripts/start.sh &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT

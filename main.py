@@ -61,7 +61,7 @@ async def isolate(request: Request, call_next):
             if len(limits) > 4096:
                 limits.clear()
             limits[bucket] += 1
-            if limits[bucket] > 180:
+            if limits[bucket] > int(os.getenv("REQUESTS_PER_MINUTE", "180")):
                 return JSONResponse({"detail": "Please try again in one minute."}, 429)
         request.state.space = token
         request.state.operator = operator
@@ -121,6 +121,8 @@ async def proxy(action: str, request: Request):
         ("list", "GET"),
         ("draft", "POST"),
         ("review", "POST"),
+        ("import", "POST"),
+        ("toggle", "POST"),
     ]:
         return JSONResponse({"detail": "Invalid action"}, 404)
     try:
