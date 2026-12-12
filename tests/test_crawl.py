@@ -67,3 +67,56 @@ def test_ingestion(tmp_path, monkeypatch):
     assert requests.count("103") == 1
     ix = search.load()
     assert ix.find("peanut") and not ix.find("walnut") and not ix.find("pistachio")
+
+
+def test_image_policy_and_removed_catalog(tmp_path, monkeypatch):
+    monkeypatch.setattr(storage, "ROOT", tmp_path)
+    monkeypatch.chdir(tmp_path)
+    storage.initialize()
+    directory = tmp_path / "datasets" / "catalog"
+    directory.mkdir(parents=True)
+    (directory.parent / "knowledge.json").write_text("[]")
+    (directory / "0.json").write_text(
+        '[["99-retired", "Settings", "Test", "obsolete"]]'
+    )
+    src = "https://support.brilliantdirectories.com/support/solutions/articles/10"
+
+    def serve(request):
+        url = str(request.url)
+        if url.endswith("robots.txt"):
+            return httpx.Response(200, text="User-agent: *\nAllow: /")
+        if url == crawl.MAP:
+            return httpx.Response(
+                200,
+                text=f"<urlset><url><loc>{src}</loc><lastmod>1</lastmod></url></urlset>",
+            )
+        if url == src:
+            return httpx.Response(
+                200,
+                text="<title>Search</title><article><p>Configure radius</p>"
+                + "".join(
+                    f'<img src="https://cdn.freshdesk.com/{i}.png">' for i in range(3)
+                )
+                + "</article>",
+            )
+        return httpx.Response(200, content=url.encode())
+
+    async def no_wait(_):
+        pass
+
+    client = httpx.AsyncClient
+    monkeypatch.setattr(
+        httpx,
+        "AsyncClient",
+        lambda **kwargs: client(transport=httpx.MockTransport(serve)),
+    )
+    monkeypatch.setattr(asyncio, "sleep", no_wait)
+    monkeypatch.setattr(crawl, "ocr", lambda data: "Visible setting")
+    monkeypatch.setenv("ENABLE_VISION", "false")
+    monkeypatch.setenv("IMAGE_LIMIT", "1")
+    assert asyncio.run(crawl.run())["ocr"] == 1
+    with storage.transaction() as sql:
+        assert storage.get(sql, "kb", "article", "99")["removed"]
+    monkeypatch.setenv("IMAGE_LIMIT", "-1")
+    assert asyncio.run(crawl.run())["ocr"] == 3
+    assert asyncio.run(crawl.run())["skipped"] == 1

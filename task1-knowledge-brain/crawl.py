@@ -114,6 +114,9 @@ def ocr(raw):
 
 
 async def run(limit=0, force=False):
+    image_limit = int(os.getenv("IMAGE_LIMIT", "2"))
+    vision = os.getenv("ENABLE_VISION") == "true"
+    image_policy = f"{image_limit}:{vision}"
     gate = asyncio.Lock()
     robot = RobotFileParser()
     interval = float(os.getenv("CRAWL_INTERVAL", "1"))
@@ -183,6 +186,12 @@ async def run(limit=0, force=False):
                     known.update(
                         d["id"] for d in json.load(open("datasets/knowledge.json"))
                     )
+                # A catalog page that has never been downloaded may also disappear.
+                asset_dir = Path("datasets/catalog")
+                for asset in asset_dir.glob("*.json"):
+                    known.update(
+                        row[0].split("-")[0] for row in json.loads(asset.read_text())
+                    )
             removed = known - set(urls)
             if len(removed) > max(10, len(known) * 0.2):
                 raise ValueError("Unexpected sitemap removals")
@@ -195,6 +204,7 @@ async def run(limit=0, force=False):
                 if (
                     not force
                     and m.get("status") == "ok"
+                    and m.get("image_policy") == image_policy
                     and stamp
                     and stamp == m.get("stamp")
                     and url == m.get("url")
@@ -220,25 +230,32 @@ async def run(limit=0, force=False):
         async def worker():
             for id, url, stamp in todo:
                 m = dict(id=id, url=url, stamp=stamp, checked=time.time())
+                m["image_policy"] = image_policy
                 try:
                     raw = await fetch(url)
                     d = parse(raw, url)
-                    for im in d["images"][: int(os.getenv("IMAGE_LIMIT", "2"))]:
+                    selected = (
+                        d["images"] if image_limit < 0 else d["images"][:image_limit]
+                    )
+                    for im in selected:
                         try:
                             data = await fetch(im["image"], True)
                             h = digest(data)
+                            cache_key = ("vision-" if vision else "ocr-") + h
                             with transaction() as sql:
-                                caption = get(sql, "kb", "ocr", h, {}).get("text")
+                                caption = get(sql, "kb", "ocr", cache_key, {}).get(
+                                    "text"
+                                )
                             if not caption:
                                 caption = await asyncio.to_thread(ocr, data)
-                                if os.getenv("ENABLE_VISION") == "true":
+                                if vision:
                                     import models
 
                                     caption = await models.describe(
                                         data, im["context"], caption
                                     )
                                 with transaction(True) as sql:
-                                    put(sql, "kb", "ocr", h, dict(text=caption))
+                                    put(sql, "kb", "ocr", cache_key, dict(text=caption))
                             im.update(hash=h, caption=caption)
                             if caption:
                                 d["chunks"].append(
