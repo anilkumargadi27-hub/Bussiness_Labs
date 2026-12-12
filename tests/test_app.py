@@ -226,3 +226,14 @@ def test_article_search(client):
     ).json()
     assert any(row["id"] == "5000682672" for row in response)
     assert not client.get("knowledge/articles", params={"q": "saturn rings"}).json()
+
+
+def test_classification_report(client):
+    baseline = client.get("evaluations").raise_for_status().json()["baselines"]
+    assert len(baseline) == 6
+    for name, expected in [("Knowledge", 24), ("Inbox", 22), ("Scope", 22)]:
+        group = [item for item in baseline if item["group"] == name]
+        assert len({item["model"] for item in group}) == 2
+        assert all(
+            item["total"] == expected and item["provider_calls"] == 0 for item in group
+        )

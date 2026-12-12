@@ -76,7 +76,7 @@ A follow-up starts from the latest approved baseline. Omitted items stay in scop
 
 The most important model decision is whether the additional accuracy of a more capable Claude model justifies its extra cost and time for each task. The code makes the model configurable. The defaults are provisional. No live Claude benchmark was authorized in this run. The comparison runner keeps provider measurements separate from the offline regression suite.
 
-A second database service and a large local embedding model would add resource needs to a free demonstration. The application can use a dedicated PostgreSQL connection for Python records. Inbox state uses SQLite. The Compose volume keeps local data across restarts. The free public instance can lose state, including approvals and the crawl manifest, during replacement. Important estimates can be exported as JSON or PDF.
+A second database service and a large local embedding model would add resource needs to a free demonstration. The application can use a dedicated PostgreSQL connection for Python records. Inbox state uses SQLite. The Compose volume keeps local data across restarts. The free public instance can lose state, including approvals and the crawl manifest, during replacement. A browser copy can recover one workspace on an empty container. The server authenticates it against the workspace before restoring both SQLite files in a transaction. Article caches still reset. Important estimates can be exported as JSON or PDF.
 
 ### Limits and next work
 

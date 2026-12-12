@@ -6,17 +6,23 @@ The test set contains 68 distinct cases. The knowledge cases run with three retr
 
 | Local HTTP run | Matched | Median ms | P95 ms |
 |---|---:|---:|---:|
-| Keyword | 23/24 | 2.51 | 4.88 |
-| Concept and latent vectors | 24/24 | 2.27 | 2.65 |
-| Hybrid | 24/24 | 2.18 | 2.51 |
-| Email intent | 22/22 | 20.48 | 29.58 |
-| Scope topics and changes | 21/22 | 18.93 | 39.93 |
+| Keyword | 23/24 | 1.54 | 1.98 |
+| Concept and latent vectors | 24/24 | 1.46 | 1.68 |
+| Hybrid | 24/24 | 1.64 | 1.80 |
+| Email intent | 22/22 | 13.51 | 16.98 |
+| Scope topics and changes | 21/22 | 11.37 | 26.08 |
 
 **Knowledge.** The expected result is the first article ID, or an abstention. The set includes settings, screenshots, geography, billing, search, unsupported questions and an instruction override. An ID match does not guarantee factual completeness. A separate integration test checks that a visible screenshot label appears in the answer.
 
 **Inbox.** The evaluator submits unfamiliar phrasing to the draft endpoint and compares the primary intent. Separate tests cover edits, rejected drafts, high-risk review, twenty distinct approvals, duplicate requests and parallel review attempts. The category score cannot measure empathy or whether a real agent would send a reply unchanged.
 
 **Scope.** Each case checks the exact topic and change flags over a short transcript. Follow-ups create and approve a baseline before analysis. A separate long-input test verifies that requests survive at the start, middle and end. The estimator is checked for ordering and arithmetic. No reviewed project-hour references were available to measure estimate accuracy.
+
+### Can a simple classifier handle these decisions?
+
+We compared two local models on the same 68 inputs. Multinomial naive Bayes matched 18/24 article IDs, 18/22 intents and 21/22 first meeting topics. Character trigram nearest neighbour matched 21/24, 17/22 and 20/22. Both selected a source for the unsupported satellite question. This supports keeping explicit abstention checks.
+
+Training used the starter articles, 50 synthetic emails and the topic vocabulary. The scope comparison measures one topic per input, including removals. Each timing averages 25 predictions without network or training. Provider fees were zero. Compute costs were not measured. These trials cannot evaluate generated text. [Per-case results and latency](evaluations/results/local_models.json) · [Reproduce locally](evaluations/local_models.py)
 
 [Inputs](evaluations/cases.json) · [All 116 observations](evaluations/results/details.json) · [Summary](evaluations/results/summary.json) · [Runner](evaluations/run.py)
 

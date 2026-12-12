@@ -109,6 +109,8 @@ with sync_playwright() as pw:
         assert b"Check my radius" in info.value.path().read_bytes()
         click("Scope Builder")
         see("A · Directory discovery")
+        see("Meeting audio")
+        assert page.get_by_role("button",name="Record meeting").is_disabled()
         page.locator('input[type="file"]').set_input_files(
             {
                 "name": "meeting.vtt",
@@ -144,6 +146,7 @@ with sync_playwright() as pw:
         click("Evaluations")
         see("Regression results")
         see("Workspace feedback")
+        see("Trigram 1-NN")
         see("Edited or replaced")
         shot("evaluations")
         click("Settings")
@@ -153,6 +156,7 @@ with sync_playwright() as pw:
         assert b"Check my radius" in info.value.path().read_bytes()
         page.reload()
         see("Workspace activity")
+        see("Camera introduction")
         see("Last encrypted browser copy")
         click("Inbox Agent")
         see("Check my radius")

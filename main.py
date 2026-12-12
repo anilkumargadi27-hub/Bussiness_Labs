@@ -126,7 +126,14 @@ def activity(request: Request):
 @app.get("/api/evaluations")
 def evaluations():
     p = Path("evaluations/results/summary.json")
-    return json.loads(p.read_text()) if p.exists() else {}
+    report = json.loads(p.read_text()) if p.exists() else {}
+    baselines = p.with_name("local_models.json")
+    if baselines.exists():
+        report["baselines"] = [
+            {k: v for k, v in record.items() if k != "rows"}
+            for record in json.loads(baselines.read_text())
+        ]
+    return report
 
 
 @app.api_route("/api/inbox/{action}", methods=["GET", "POST"])

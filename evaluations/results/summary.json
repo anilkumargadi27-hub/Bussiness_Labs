@@ -6,8 +6,8 @@
       "metric": "First source or abstention",
       "total": 24,
       "passed": 23,
-      "ms": 2.51,
-      "p95_ms": 4.88,
+      "ms": 1.54,
+      "p95_ms": 1.98,
       "failures": [
         "KN-09"
       ]
@@ -17,8 +17,8 @@
       "metric": "First source or abstention",
       "total": 24,
       "passed": 24,
-      "ms": 2.27,
-      "p95_ms": 2.65,
+      "ms": 1.46,
+      "p95_ms": 1.68,
       "failures": []
     },
     {
@@ -26,8 +26,8 @@
       "metric": "First source or abstention",
       "total": 24,
       "passed": 24,
-      "ms": 2.18,
-      "p95_ms": 2.51,
+      "ms": 1.64,
+      "p95_ms": 1.8,
       "failures": []
     },
     {
@@ -35,8 +35,8 @@
       "metric": "Primary intent",
       "total": 22,
       "passed": 22,
-      "ms": 20.48,
-      "p95_ms": 29.58,
+      "ms": 13.51,
+      "p95_ms": 16.98,
       "failures": []
     },
     {
@@ -44,8 +44,8 @@
       "metric": "Exact topics and change flags",
       "total": 22,
       "passed": 21,
-      "ms": 18.93,
-      "p95_ms": 39.93,
+      "ms": 11.37,
+      "p95_ms": 26.08,
       "failures": [
         "SC-08"
       ]

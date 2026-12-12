@@ -56,3 +56,11 @@ Use a project name of 1–100 characters and a transcript of 12–120,000. A fol
 Public GET endpoints include `/api/health`, `/api/readiness`, `/api/evaluations`, `/api/scope/samples`, `/api/knowledge/stats`, `/api/knowledge/ingestion/status` and `/api/knowledge/articles?offset=0&limit=40`. Articles support exact category and folder filters and a page size of 1–100. An operator can POST `/api/knowledge/ingestion/run?limit=10` with `X-Admin`. A false `started` means another job is running. See [operator setup](DEPLOYMENT.md).
 
 Check `detail` on errors. 401/403 indicate missing permission, 404 a missing record, 409 stale state or repeat delivery, 413 excessive size, 422 invalid input, 429 rate limiting and 502/503 dependency failure. Keep requests below 600,000 bytes. Re-read state before repeating a write. Use the response's `X-Request-Id` when investigating a specific HTTP call.
+
+## Search and recovery
+
+Use `GET /api/knowledge/articles?include_catalog=true&q=radius&limit=20&offset=0` to search titles, categories and folders. Catalog-only entries link to their source. Their title alone does not supply an answer.
+
+When [recovery](DEPLOYMENT.md) is configured, `GET /api/workspace/snapshot` returns an authenticated, encrypted `capsule` for the active workspace. If no records exist the response indicates an empty workspace. POST the capsule as `{"capsule":"..."}` to `/api/workspace/recover` with the same private workspace header. A different workspace or altered capsule returns 422. Restoration never replaces existing work. For browser clients, echo the first `X-Instance` response header on subsequent writes and reload on an instance conflict.
+
+Inbox import also returns assigned `ids` in batch order. The Evaluations endpoint includes a `baselines` array for the local classifier trials.

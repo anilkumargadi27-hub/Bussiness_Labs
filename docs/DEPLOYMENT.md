@@ -6,6 +6,14 @@ Run `docker compose up --build` at the repository root. The multi-stage Dockerfi
 
 Local Compose stores both SQLite databases on a named volume. Keep that volume for subsequent runs. A private PostgreSQL `DATABASE_URL` moves the Python records only. The inbox always needs a durable writable data directory to preserve its state. The free public container has temporary storage. Use fictional data and save important exports elsewhere.
 
+## Encrypted recovery on the SQLite demo
+
+Set `RECOVERY_KEY` once in the service environment using a cryptographically random secret of at least 32 characters. Keep it stable across releases. The existing service has a key configured independently from Git. A new installation requires its own key. Losing the key makes existing copies unreadable. The Docker volume still works when browser recovery is disabled.
+
+After successful browser writes, the gateway reads both SQLite files in one transaction and encrypts one workspace using AES-GCM. The browser stores the result on the current device. On reload a verified copy can restore an empty workspace only. Existing server records always win. Automatic delivery simulation stays off after recovery. The previous server instance ID blocks stale writes from tabs left open during deployment. Reload those tabs before continuing.
+
+Backups have limits of 8 MB of uncompressed records and 580,000 encoded characters. Clearing browser data, private browsing, disabled storage, different devices or an interrupted save can prevent recovery. The copy excludes global ingestion, the automation switch and recordings. For important work, use the individual exports. The readable archive contains recent data only. Keep exported files private. This recovery path is disabled when Python uses PostgreSQL.
+
 ## Render
 
 The public [web service](https://business-labs-ai-consultant.onrender.com/) uses the GitHub integration for `anilkumargadi27-hub/Bussiness_Labs` on `main` with automatic deployment on commit. The build uses the root Dockerfile and its default command. [render.yaml](../render.yaml) is the equivalent blueprint for a new service. Editing that file alone does not reconfigure an existing manually connected service.
@@ -26,7 +34,7 @@ The browser test requires Playwright with Chromium. Run `pip install playwright`
 
 ## Source maintenance
 
-The public setup uses `DAILY_LIMIT=40`, `IMAGE_LIMIT=1` and `USE_CATALOG=1`. The service checks for a due run on startup and every 30 minutes. A GitHub workflow requests health and checks progress daily. Sleep, upstream downtime and replacement of the filesystem can interrupt continuity. A finished run means the batch ended. Inspect `failed`, `checked`, `ocr` and `remaining` before interpreting the result.
+The public setup uses `DAILY_LIMIT=40`, `IMAGE_LIMIT=-1`, `ROTATE_DAILY=1` and `USE_CATALOG=1`. On a new disk the starting offset rotates by UTC day. With an existing manifest, older outstanding work goes first. OCR runs one image at a time. The service checks for a due run on startup and every 30 minutes. A GitHub workflow requests health and checks progress daily. Sleep, upstream downtime and replacement of the filesystem can interrupt continuity. A finished run means the batch ended. Inspect `failed`, `checked`, `ocr` and `remaining` before interpreting the result.
 
 For an initial durable local load, run the command below with the main service stopped. Start the service again after it finishes so it loads the index. The same volume retains completed work. Use `LIMIT=10` for a short trial. An uncapped read can take hours. Respect the upstream site's robots rules and avoid running multiple crawlers.
 

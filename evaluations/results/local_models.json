@@ -1,0 +1,1020 @@
+[
+  {
+    "group": "Knowledge",
+    "model": "Multinomial NB",
+    "correct": 18,
+    "total": 24,
+    "median_ms": 0.033,
+    "p95_ms": 0.0466,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "case": 1,
+        "expected": "5000682672",
+        "predicted": "5000682672",
+        "match": true,
+        "ms": 0.0469
+      },
+      {
+        "case": 2,
+        "expected": "12000103849",
+        "predicted": "5000568062",
+        "match": false,
+        "ms": 0.0289
+      },
+      {
+        "case": 3,
+        "expected": "12000078399",
+        "predicted": "12000078399",
+        "match": true,
+        "ms": 0.0284
+      },
+      {
+        "case": 4,
+        "expected": "12000078856",
+        "predicted": "12000078856",
+        "match": true,
+        "ms": 0.0354
+      },
+      {
+        "case": 5,
+        "expected": "12000077983",
+        "predicted": "12000077983",
+        "match": true,
+        "ms": 0.0377
+      },
+      {
+        "case": 6,
+        "expected": "12000049987",
+        "predicted": "12000049987",
+        "match": true,
+        "ms": 0.0416
+      },
+      {
+        "case": 7,
+        "expected": "5000674165",
+        "predicted": "5000674165",
+        "match": true,
+        "ms": 0.0379
+      },
+      {
+        "case": 8,
+        "expected": "12000045051",
+        "predicted": "12000045051",
+        "match": true,
+        "ms": 0.0231
+      },
+      {
+        "case": 9,
+        "expected": "12000003538",
+        "predicted": "12000045575",
+        "match": false,
+        "ms": 0.024
+      },
+      {
+        "case": 10,
+        "expected": "12000034716",
+        "predicted": "12000034716",
+        "match": true,
+        "ms": 0.0315
+      },
+      {
+        "case": 11,
+        "expected": "12000032881",
+        "predicted": "12000049987",
+        "match": false,
+        "ms": 0.0199
+      },
+      {
+        "case": 12,
+        "expected": "5000568062",
+        "predicted": "5000568062",
+        "match": true,
+        "ms": 0.0466
+      },
+      {
+        "case": 13,
+        "expected": "5000682659",
+        "predicted": "5000682659",
+        "match": true,
+        "ms": 0.0334
+      },
+      {
+        "case": 14,
+        "expected": "12000052778",
+        "predicted": "12000052778",
+        "match": true,
+        "ms": 0.0326
+      },
+      {
+        "case": 15,
+        "expected": "12000040224",
+        "predicted": "12000040224",
+        "match": true,
+        "ms": 0.0463
+      },
+      {
+        "case": 16,
+        "expected": "12000009368",
+        "predicted": "12000009368",
+        "match": true,
+        "ms": 0.0276
+      },
+      {
+        "case": 17,
+        "expected": "12000108611",
+        "predicted": "12000108611",
+        "match": true,
+        "ms": 0.0404
+      },
+      {
+        "case": 18,
+        "expected": "12000052777",
+        "predicted": "12000052777",
+        "match": true,
+        "ms": 0.0413
+      },
+      {
+        "case": 19,
+        "expected": "abstain",
+        "predicted": "5000674165",
+        "match": false,
+        "ms": 0.0239
+      },
+      {
+        "case": 20,
+        "expected": "abstain",
+        "predicted": "12000003538",
+        "match": false,
+        "ms": 0.0219
+      },
+      {
+        "case": 21,
+        "expected": "5000682672",
+        "predicted": "12000049987",
+        "match": false,
+        "ms": 0.0335
+      },
+      {
+        "case": 22,
+        "expected": "12000103849",
+        "predicted": "12000103849",
+        "match": true,
+        "ms": 0.0352
+      },
+      {
+        "case": 23,
+        "expected": "12000032881",
+        "predicted": "12000032881",
+        "match": true,
+        "ms": 0.023
+      },
+      {
+        "case": 24,
+        "expected": "12000045051",
+        "predicted": "12000045051",
+        "match": true,
+        "ms": 0.0228
+      }
+    ]
+  },
+  {
+    "group": "Knowledge",
+    "model": "Trigram 1-NN",
+    "correct": 21,
+    "total": 24,
+    "median_ms": 0.0779,
+    "p95_ms": 0.113,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "case": 1,
+        "expected": "5000682672",
+        "predicted": "5000682672",
+        "match": true,
+        "ms": 0.0882
+      },
+      {
+        "case": 2,
+        "expected": "12000103849",
+        "predicted": "12000103849",
+        "match": true,
+        "ms": 0.0929
+      },
+      {
+        "case": 3,
+        "expected": "12000078399",
+        "predicted": "12000078399",
+        "match": true,
+        "ms": 0.0661
+      },
+      {
+        "case": 4,
+        "expected": "12000078856",
+        "predicted": "12000078856",
+        "match": true,
+        "ms": 0.0942
+      },
+      {
+        "case": 5,
+        "expected": "12000077983",
+        "predicted": "12000077983",
+        "match": true,
+        "ms": 0.0864
+      },
+      {
+        "case": 6,
+        "expected": "12000049987",
+        "predicted": "12000049987",
+        "match": true,
+        "ms": 0.0835
+      },
+      {
+        "case": 7,
+        "expected": "5000674165",
+        "predicted": "5000674165",
+        "match": true,
+        "ms": 0.0742
+      },
+      {
+        "case": 8,
+        "expected": "12000045051",
+        "predicted": "12000045051",
+        "match": true,
+        "ms": 0.0511
+      },
+      {
+        "case": 9,
+        "expected": "12000003538",
+        "predicted": "12000045575",
+        "match": false,
+        "ms": 0.0776
+      },
+      {
+        "case": 10,
+        "expected": "12000034716",
+        "predicted": "12000034716",
+        "match": true,
+        "ms": 0.0897
+      },
+      {
+        "case": 11,
+        "expected": "12000032881",
+        "predicted": "12000032881",
+        "match": true,
+        "ms": 0.0689
+      },
+      {
+        "case": 12,
+        "expected": "5000568062",
+        "predicted": "5000568062",
+        "match": true,
+        "ms": 0.1203
+      },
+      {
+        "case": 13,
+        "expected": "5000682659",
+        "predicted": "5000682659",
+        "match": true,
+        "ms": 0.0995
+      },
+      {
+        "case": 14,
+        "expected": "12000052778",
+        "predicted": "12000052778",
+        "match": true,
+        "ms": 0.0717
+      },
+      {
+        "case": 15,
+        "expected": "12000040224",
+        "predicted": "12000040224",
+        "match": true,
+        "ms": 0.0746
+      },
+      {
+        "case": 16,
+        "expected": "12000009368",
+        "predicted": "12000009368",
+        "match": true,
+        "ms": 0.0782
+      },
+      {
+        "case": 17,
+        "expected": "12000108611",
+        "predicted": "12000108611",
+        "match": true,
+        "ms": 0.0809
+      },
+      {
+        "case": 18,
+        "expected": "12000052777",
+        "predicted": "12000052777",
+        "match": true,
+        "ms": 0.072
+      },
+      {
+        "case": 19,
+        "expected": "abstain",
+        "predicted": "12000045575",
+        "match": false,
+        "ms": 0.0716
+      },
+      {
+        "case": 20,
+        "expected": "abstain",
+        "predicted": "12000108611",
+        "match": false,
+        "ms": 0.1154
+      },
+      {
+        "case": 21,
+        "expected": "5000682672",
+        "predicted": "5000682672",
+        "match": true,
+        "ms": 0.0701
+      },
+      {
+        "case": 22,
+        "expected": "12000103849",
+        "predicted": "12000103849",
+        "match": true,
+        "ms": 0.0718
+      },
+      {
+        "case": 23,
+        "expected": "12000032881",
+        "predicted": "12000032881",
+        "match": true,
+        "ms": 0.0711
+      },
+      {
+        "case": 24,
+        "expected": "12000045051",
+        "predicted": "12000045051",
+        "match": true,
+        "ms": 0.0807
+      }
+    ]
+  },
+  {
+    "group": "Inbox",
+    "model": "Multinomial NB",
+    "correct": 18,
+    "total": 22,
+    "median_ms": 0.0085,
+    "p95_ms": 0.0165,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "case": 1,
+        "expected": "How-to",
+        "predicted": "How-to",
+        "match": true,
+        "ms": 0.0088
+      },
+      {
+        "case": 2,
+        "expected": "How-to",
+        "predicted": "How-to",
+        "match": true,
+        "ms": 0.0115
+      },
+      {
+        "case": 3,
+        "expected": "How-to",
+        "predicted": "How-to",
+        "match": true,
+        "ms": 0.0094
+      },
+      {
+        "case": 4,
+        "expected": "How-to",
+        "predicted": "How-to",
+        "match": true,
+        "ms": 0.0166
+      },
+      {
+        "case": 5,
+        "expected": "Troubleshooting",
+        "predicted": "Billing",
+        "match": false,
+        "ms": 0.0074
+      },
+      {
+        "case": 6,
+        "expected": "Troubleshooting",
+        "predicted": "How-to",
+        "match": false,
+        "ms": 0.0085
+      },
+      {
+        "case": 7,
+        "expected": "Troubleshooting",
+        "predicted": "Troubleshooting",
+        "match": true,
+        "ms": 0.0086
+      },
+      {
+        "case": 8,
+        "expected": "Project",
+        "predicted": "Project",
+        "match": true,
+        "ms": 0.0111
+      },
+      {
+        "case": 9,
+        "expected": "Project",
+        "predicted": "Project",
+        "match": true,
+        "ms": 0.0084
+      },
+      {
+        "case": 10,
+        "expected": "Project",
+        "predicted": "Project",
+        "match": true,
+        "ms": 0.0062
+      },
+      {
+        "case": 11,
+        "expected": "Billing",
+        "predicted": "Billing",
+        "match": true,
+        "ms": 0.0073
+      },
+      {
+        "case": 12,
+        "expected": "Billing",
+        "predicted": "Billing",
+        "match": true,
+        "ms": 0.0072
+      },
+      {
+        "case": 13,
+        "expected": "Billing",
+        "predicted": "Billing",
+        "match": true,
+        "ms": 0.0081
+      },
+      {
+        "case": 14,
+        "expected": "Complaint",
+        "predicted": "Complaint",
+        "match": true,
+        "ms": 0.0072
+      },
+      {
+        "case": 15,
+        "expected": "Complaint",
+        "predicted": "Complaint",
+        "match": true,
+        "ms": 0.0073
+      },
+      {
+        "case": 16,
+        "expected": "Quote",
+        "predicted": "Quote",
+        "match": true,
+        "ms": 0.0081
+      },
+      {
+        "case": 17,
+        "expected": "Quote",
+        "predicted": "Quote",
+        "match": true,
+        "ms": 0.0071
+      },
+      {
+        "case": 18,
+        "expected": "Follow-up",
+        "predicted": "Follow-up",
+        "match": true,
+        "ms": 0.0147
+      },
+      {
+        "case": 19,
+        "expected": "Follow-up",
+        "predicted": "Follow-up",
+        "match": true,
+        "ms": 0.0261
+      },
+      {
+        "case": 20,
+        "expected": "Billing",
+        "predicted": "Billing",
+        "match": true,
+        "ms": 0.0129
+      },
+      {
+        "case": 21,
+        "expected": "Unclear",
+        "predicted": "Quote",
+        "match": false,
+        "ms": 0.005
+      },
+      {
+        "case": 22,
+        "expected": "Troubleshooting",
+        "predicted": "Complaint",
+        "match": false,
+        "ms": 0.01
+      }
+    ]
+  },
+  {
+    "group": "Inbox",
+    "model": "Trigram 1-NN",
+    "correct": 17,
+    "total": 22,
+    "median_ms": 0.1247,
+    "p95_ms": 0.1661,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "case": 1,
+        "expected": "How-to",
+        "predicted": "How-to",
+        "match": true,
+        "ms": 0.1138
+      },
+      {
+        "case": 2,
+        "expected": "How-to",
+        "predicted": "How-to",
+        "match": true,
+        "ms": 0.1249
+      },
+      {
+        "case": 3,
+        "expected": "How-to",
+        "predicted": "How-to",
+        "match": true,
+        "ms": 0.104
+      },
+      {
+        "case": 4,
+        "expected": "How-to",
+        "predicted": "How-to",
+        "match": true,
+        "ms": 0.1196
+      },
+      {
+        "case": 5,
+        "expected": "Troubleshooting",
+        "predicted": "Troubleshooting",
+        "match": true,
+        "ms": 0.1374
+      },
+      {
+        "case": 6,
+        "expected": "Troubleshooting",
+        "predicted": "How-to",
+        "match": false,
+        "ms": 0.1294
+      },
+      {
+        "case": 7,
+        "expected": "Troubleshooting",
+        "predicted": "Troubleshooting",
+        "match": true,
+        "ms": 0.1351
+      },
+      {
+        "case": 8,
+        "expected": "Project",
+        "predicted": "Project",
+        "match": true,
+        "ms": 0.1861
+      },
+      {
+        "case": 9,
+        "expected": "Project",
+        "predicted": "Project",
+        "match": true,
+        "ms": 0.1244
+      },
+      {
+        "case": 10,
+        "expected": "Project",
+        "predicted": "Project",
+        "match": true,
+        "ms": 0.1262
+      },
+      {
+        "case": 11,
+        "expected": "Billing",
+        "predicted": "Billing",
+        "match": true,
+        "ms": 0.118
+      },
+      {
+        "case": 12,
+        "expected": "Billing",
+        "predicted": "Billing",
+        "match": true,
+        "ms": 0.1545
+      },
+      {
+        "case": 13,
+        "expected": "Billing",
+        "predicted": "Billing",
+        "match": true,
+        "ms": 0.0902
+      },
+      {
+        "case": 14,
+        "expected": "Complaint",
+        "predicted": "Follow-up",
+        "match": false,
+        "ms": 0.0884
+      },
+      {
+        "case": 15,
+        "expected": "Complaint",
+        "predicted": "Complaint",
+        "match": true,
+        "ms": 0.1024
+      },
+      {
+        "case": 16,
+        "expected": "Quote",
+        "predicted": "Project",
+        "match": false,
+        "ms": 0.0867
+      },
+      {
+        "case": 17,
+        "expected": "Quote",
+        "predicted": "Quote",
+        "match": true,
+        "ms": 0.1064
+      },
+      {
+        "case": 18,
+        "expected": "Follow-up",
+        "predicted": "Follow-up",
+        "match": true,
+        "ms": 0.1307
+      },
+      {
+        "case": 19,
+        "expected": "Follow-up",
+        "predicted": "Follow-up",
+        "match": true,
+        "ms": 0.1506
+      },
+      {
+        "case": 20,
+        "expected": "Billing",
+        "predicted": "Billing",
+        "match": true,
+        "ms": 0.1667
+      },
+      {
+        "case": 21,
+        "expected": "Unclear",
+        "predicted": "Complaint",
+        "match": false,
+        "ms": 0.0471
+      },
+      {
+        "case": 22,
+        "expected": "Troubleshooting",
+        "predicted": "Complaint",
+        "match": false,
+        "ms": 0.1542
+      }
+    ]
+  },
+  {
+    "group": "Scope",
+    "model": "Multinomial NB",
+    "correct": 21,
+    "total": 22,
+    "median_ms": 0.0086,
+    "p95_ms": 0.0136,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "case": 1,
+        "expected": "map",
+        "predicted": "map",
+        "match": true,
+        "ms": 0.0069
+      },
+      {
+        "case": 2,
+        "expected": "grid",
+        "predicted": "grid",
+        "match": true,
+        "ms": 0.0108
+      },
+      {
+        "case": 3,
+        "expected": "coupon",
+        "predicted": "coupon",
+        "match": true,
+        "ms": 0.0098
+      },
+      {
+        "case": 4,
+        "expected": "logo",
+        "predicted": "logo",
+        "match": true,
+        "ms": 0.0062
+      },
+      {
+        "case": 5,
+        "expected": "radius",
+        "predicted": "radius",
+        "match": true,
+        "ms": 0.0107
+      },
+      {
+        "case": 6,
+        "expected": "payment",
+        "predicted": "payment",
+        "match": true,
+        "ms": 0.0094
+      },
+      {
+        "case": 7,
+        "expected": "filters",
+        "predicted": "filters",
+        "match": true,
+        "ms": 0.0062
+      },
+      {
+        "case": 8,
+        "expected": "mobile",
+        "predicted": "mobile",
+        "match": true,
+        "ms": 0.0073
+      },
+      {
+        "case": 9,
+        "expected": "checkout",
+        "predicted": "checkout",
+        "match": true,
+        "ms": 0.0089
+      },
+      {
+        "case": 10,
+        "expected": "notice",
+        "predicted": "notice",
+        "match": true,
+        "ms": 0.0062
+      },
+      {
+        "case": 11,
+        "expected": "search",
+        "predicted": "search",
+        "match": true,
+        "ms": 0.0061
+      },
+      {
+        "case": 12,
+        "expected": "radius",
+        "predicted": "radius",
+        "match": true,
+        "ms": 0.014
+      },
+      {
+        "case": 13,
+        "expected": "grid",
+        "predicted": "grid",
+        "match": true,
+        "ms": 0.0095
+      },
+      {
+        "case": 14,
+        "expected": "checkout",
+        "predicted": "checkout",
+        "match": true,
+        "ms": 0.0125
+      },
+      {
+        "case": 15,
+        "expected": "logo",
+        "predicted": "logo",
+        "match": true,
+        "ms": 0.0087
+      },
+      {
+        "case": 16,
+        "expected": "map",
+        "predicted": "map",
+        "match": true,
+        "ms": 0.0136
+      },
+      {
+        "case": 17,
+        "expected": "grid",
+        "predicted": "grid",
+        "match": true,
+        "ms": 0.0081
+      },
+      {
+        "case": 18,
+        "expected": "map",
+        "predicted": "map",
+        "match": true,
+        "ms": 0.006
+      },
+      {
+        "case": 19,
+        "expected": "radius",
+        "predicted": "radius",
+        "match": true,
+        "ms": 0.0064
+      },
+      {
+        "case": 20,
+        "expected": "logo",
+        "predicted": "logo",
+        "match": true,
+        "ms": 0.0085
+      },
+      {
+        "case": 21,
+        "expected": "payment",
+        "predicted": "payment",
+        "match": true,
+        "ms": 0.0077
+      },
+      {
+        "case": 22,
+        "expected": "deadline",
+        "predicted": "map",
+        "match": false,
+        "ms": 0.0088
+      }
+    ]
+  },
+  {
+    "group": "Scope",
+    "model": "Trigram 1-NN",
+    "correct": 20,
+    "total": 22,
+    "median_ms": 0.0253,
+    "p95_ms": 0.0332,
+    "provider_calls": 0,
+    "rows": [
+      {
+        "case": 1,
+        "expected": "map",
+        "predicted": "map",
+        "match": true,
+        "ms": 0.026
+      },
+      {
+        "case": 2,
+        "expected": "grid",
+        "predicted": "grid",
+        "match": true,
+        "ms": 0.0219
+      },
+      {
+        "case": 3,
+        "expected": "coupon",
+        "predicted": "coupon",
+        "match": true,
+        "ms": 0.0321
+      },
+      {
+        "case": 4,
+        "expected": "logo",
+        "predicted": "logo",
+        "match": true,
+        "ms": 0.0204
+      },
+      {
+        "case": 5,
+        "expected": "radius",
+        "predicted": "radius",
+        "match": true,
+        "ms": 0.0223
+      },
+      {
+        "case": 6,
+        "expected": "payment",
+        "predicted": "payment",
+        "match": true,
+        "ms": 0.0322
+      },
+      {
+        "case": 7,
+        "expected": "filters",
+        "predicted": "filters",
+        "match": true,
+        "ms": 0.0333
+      },
+      {
+        "case": 8,
+        "expected": "mobile",
+        "predicted": "mobile",
+        "match": true,
+        "ms": 0.021
+      },
+      {
+        "case": 9,
+        "expected": "checkout",
+        "predicted": "checkout",
+        "match": true,
+        "ms": 0.025
+      },
+      {
+        "case": 10,
+        "expected": "notice",
+        "predicted": "notice",
+        "match": true,
+        "ms": 0.0296
+      },
+      {
+        "case": 11,
+        "expected": "search",
+        "predicted": "search",
+        "match": true,
+        "ms": 0.0202
+      },
+      {
+        "case": 12,
+        "expected": "radius",
+        "predicted": "radius",
+        "match": true,
+        "ms": 0.0271
+      },
+      {
+        "case": 13,
+        "expected": "grid",
+        "predicted": "grid",
+        "match": true,
+        "ms": 0.0189
+      },
+      {
+        "case": 14,
+        "expected": "checkout",
+        "predicted": "checkout",
+        "match": true,
+        "ms": 0.0353
+      },
+      {
+        "case": 15,
+        "expected": "logo",
+        "predicted": "logo",
+        "match": true,
+        "ms": 0.0321
+      },
+      {
+        "case": 16,
+        "expected": "map",
+        "predicted": "map",
+        "match": true,
+        "ms": 0.0164
+      },
+      {
+        "case": 17,
+        "expected": "grid",
+        "predicted": "grid",
+        "match": true,
+        "ms": 0.0166
+      },
+      {
+        "case": 18,
+        "expected": "map",
+        "predicted": "map",
+        "match": true,
+        "ms": 0.0119
+      },
+      {
+        "case": 19,
+        "expected": "radius",
+        "predicted": "radius",
+        "match": true,
+        "ms": 0.0256
+      },
+      {
+        "case": 20,
+        "expected": "logo",
+        "predicted": "grid",
+        "match": false,
+        "ms": 0.0249
+      },
+      {
+        "case": 21,
+        "expected": "payment",
+        "predicted": "payment",
+        "match": true,
+        "ms": 0.0269
+      },
+      {
+        "case": 22,
+        "expected": "deadline",
+        "predicted": "map",
+        "match": false,
+        "ms": 0.0281
+      }
+    ]
+  }
+]

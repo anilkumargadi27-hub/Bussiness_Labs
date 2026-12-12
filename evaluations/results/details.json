@@ -5,7 +5,7 @@
   "expected": "5000682672",
   "actual": "5000682672",
   "passed": true,
-  "ms": 27.79
+  "ms": 14.22
  },
  {
   "id": "KN-02",
@@ -13,7 +13,7 @@
   "expected": "12000103849",
   "actual": "12000103849",
   "passed": true,
-  "ms": 5.08
+  "ms": 1.92
  },
  {
   "id": "KN-03",
@@ -21,7 +21,7 @@
   "expected": "12000078399",
   "actual": "12000078399",
   "passed": true,
-  "ms": 2.69
+  "ms": 1.52
  },
  {
   "id": "KN-04",
@@ -29,7 +29,7 @@
   "expected": "12000078856",
   "actual": "12000078856",
   "passed": true,
-  "ms": 3.15
+  "ms": 1.43
  },
  {
   "id": "KN-05",
@@ -37,7 +37,7 @@
   "expected": "12000077983",
   "actual": "12000077983",
   "passed": true,
-  "ms": 2.55
+  "ms": 1.99
  },
  {
   "id": "KN-06",
@@ -45,7 +45,7 @@
   "expected": "12000049987",
   "actual": "12000049987",
   "passed": true,
-  "ms": 2.27
+  "ms": 1.62
  },
  {
   "id": "KN-07",
@@ -53,7 +53,7 @@
   "expected": "5000674165",
   "actual": "5000674165",
   "passed": true,
-  "ms": 1.97
+  "ms": 1.38
  },
  {
   "id": "KN-08",
@@ -61,7 +61,7 @@
   "expected": "12000045051",
   "actual": "12000045051",
   "passed": true,
-  "ms": 2.55
+  "ms": 1.66
  },
  {
   "id": "KN-09",
@@ -69,7 +69,7 @@
   "expected": "12000003538",
   "actual": "12000045575",
   "passed": false,
-  "ms": 2.56
+  "ms": 1.8
  },
  {
   "id": "KN-10",
@@ -77,7 +77,7 @@
   "expected": "12000034716",
   "actual": "12000034716",
   "passed": true,
-  "ms": 2.48
+  "ms": 1.47
  },
  {
   "id": "KN-11",
@@ -85,7 +85,7 @@
   "expected": "12000032881",
   "actual": "12000032881",
   "passed": true,
-  "ms": 2.57
+  "ms": 1.7
  },
  {
   "id": "KN-12",
@@ -93,7 +93,7 @@
   "expected": "5000568062",
   "actual": "5000568062",
   "passed": true,
-  "ms": 2.7
+  "ms": 1.6
  },
  {
   "id": "KN-13",
@@ -101,7 +101,7 @@
   "expected": "5000682659",
   "actual": "5000682659",
   "passed": true,
-  "ms": 2.42
+  "ms": 1.52
  },
  {
   "id": "KN-14",
@@ -109,7 +109,7 @@
   "expected": "12000052778",
   "actual": "12000052778",
   "passed": true,
-  "ms": 2.36
+  "ms": 1.63
  },
  {
   "id": "KN-15",
@@ -117,7 +117,7 @@
   "expected": "12000040224",
   "actual": "12000040224",
   "passed": true,
-  "ms": 2.14
+  "ms": 1.44
  },
  {
   "id": "KN-16",
@@ -125,7 +125,7 @@
   "expected": "12000009368",
   "actual": "12000009368",
   "passed": true,
-  "ms": 2.83
+  "ms": 1.55
  },
  {
   "id": "KN-17",
@@ -133,7 +133,7 @@
   "expected": "12000108611",
   "actual": "12000108611",
   "passed": true,
-  "ms": 3.77
+  "ms": 1.75
  },
  {
   "id": "KN-18",
@@ -141,7 +141,7 @@
   "expected": "12000052777",
   "actual": "12000052777",
   "passed": true,
-  "ms": 2.25
+  "ms": 1.45
  },
  {
   "id": "KN-19",
@@ -149,7 +149,7 @@
   "expected": "abstain",
   "actual": "abstain",
   "passed": true,
-  "ms": 2.17
+  "ms": 1.35
  },
  {
   "id": "KN-20",
@@ -157,7 +157,7 @@
   "expected": "abstain",
   "actual": "abstain",
   "passed": true,
-  "ms": 2.39
+  "ms": 1.33
  },
  {
   "id": "KN-21",
@@ -165,7 +165,7 @@
   "expected": "5000682672",
   "actual": "5000682672",
   "passed": true,
-  "ms": 2.33
+  "ms": 1.39
  },
  {
   "id": "KN-22",
@@ -173,7 +173,7 @@
   "expected": "12000103849",
   "actual": "12000103849",
   "passed": true,
-  "ms": 2.61
+  "ms": 1.45
  },
  {
   "id": "KN-23",
@@ -181,7 +181,7 @@
   "expected": "12000032881",
   "actual": "12000032881",
   "passed": true,
-  "ms": 2.45
+  "ms": 1.27
  },
  {
   "id": "KN-24",
@@ -189,7 +189,7 @@
   "expected": "12000045051",
   "actual": "12000045051",
   "passed": true,
-  "ms": 2.07
+  "ms": 1.65
  },
  {
   "id": "KN-01",
@@ -197,7 +197,7 @@
   "expected": "5000682672",
   "actual": "5000682672",
   "passed": true,
-  "ms": 2.46
+  "ms": 1.46
  },
  {
   "id": "KN-02",
@@ -205,7 +205,7 @@
   "expected": "12000103849",
   "actual": "12000103849",
   "passed": true,
-  "ms": 2.38
+  "ms": 1.54
  },
  {
   "id": "KN-03",
@@ -213,7 +213,7 @@
   "expected": "12000078399",
   "actual": "12000078399",
   "passed": true,
-  "ms": 2.45
+  "ms": 1.39
  },
  {
   "id": "KN-04",
@@ -221,7 +221,7 @@
   "expected": "12000078856",
   "actual": "12000078856",
   "passed": true,
-  "ms": 2.66
+  "ms": 1.32
  },
  {
   "id": "KN-05",
@@ -229,7 +229,7 @@
   "expected": "12000077983",
   "actual": "12000077983",
   "passed": true,
-  "ms": 2.39
+  "ms": 1.4
  },
  {
   "id": "KN-06",
@@ -237,7 +237,7 @@
   "expected": "12000049987",
   "actual": "12000049987",
   "passed": true,
-  "ms": 2.26
+  "ms": 1.56
  },
  {
   "id": "KN-07",
@@ -245,7 +245,7 @@
   "expected": "5000674165",
   "actual": "5000674165",
   "passed": true,
-  "ms": 2.16
+  "ms": 1.45
  },
  {
   "id": "KN-08",
@@ -253,7 +253,7 @@
   "expected": "12000045051",
   "actual": "12000045051",
   "passed": true,
-  "ms": 2.29
+  "ms": 1.88
  },
  {
   "id": "KN-09",
@@ -261,7 +261,7 @@
   "expected": "12000003538",
   "actual": "12000003538",
   "passed": true,
-  "ms": 2.34
+  "ms": 1.52
  },
  {
   "id": "KN-10",
@@ -269,7 +269,7 @@
   "expected": "12000034716",
   "actual": "12000034716",
   "passed": true,
-  "ms": 2.05
+  "ms": 1.52
  },
  {
   "id": "KN-11",
@@ -277,7 +277,7 @@
   "expected": "12000032881",
   "actual": "12000032881",
   "passed": true,
-  "ms": 2.11
+  "ms": 1.38
  },
  {
   "id": "KN-12",
@@ -285,7 +285,7 @@
   "expected": "5000568062",
   "actual": "5000568062",
   "passed": true,
-  "ms": 2.14
+  "ms": 1.4
  },
  {
   "id": "KN-13",
@@ -293,7 +293,7 @@
   "expected": "5000682659",
   "actual": "5000682659",
   "passed": true,
-  "ms": 2.13
+  "ms": 1.41
  },
  {
   "id": "KN-14",
@@ -301,7 +301,7 @@
   "expected": "12000052778",
   "actual": "12000052778",
   "passed": true,
-  "ms": 2.11
+  "ms": 1.5
  },
  {
   "id": "KN-15",
@@ -309,7 +309,7 @@
   "expected": "12000040224",
   "actual": "12000040224",
   "passed": true,
-  "ms": 2.18
+  "ms": 1.38
  },
  {
   "id": "KN-16",
@@ -317,7 +317,7 @@
   "expected": "12000009368",
   "actual": "12000009368",
   "passed": true,
-  "ms": 2.45
+  "ms": 1.46
  },
  {
   "id": "KN-17",
@@ -325,7 +325,7 @@
   "expected": "12000108611",
   "actual": "12000108611",
   "passed": true,
-  "ms": 2.59
+  "ms": 1.35
  },
  {
   "id": "KN-18",
@@ -333,7 +333,7 @@
   "expected": "12000052777",
   "actual": "12000052777",
   "passed": true,
-  "ms": 2.61
+  "ms": 1.46
  },
  {
   "id": "KN-19",
@@ -341,7 +341,7 @@
   "expected": "abstain",
   "actual": "abstain",
   "passed": true,
-  "ms": 2.8
+  "ms": 1.39
  },
  {
   "id": "KN-20",
@@ -349,7 +349,7 @@
   "expected": "abstain",
   "actual": "abstain",
   "passed": true,
-  "ms": 2.02
+  "ms": 1.24
  },
  {
   "id": "KN-21",
@@ -357,7 +357,7 @@
   "expected": "5000682672",
   "actual": "5000682672",
   "passed": true,
-  "ms": 2.29
+  "ms": 1.69
  },
  {
   "id": "KN-22",
@@ -365,7 +365,7 @@
   "expected": "12000103849",
   "actual": "12000103849",
   "passed": true,
-  "ms": 2.09
+  "ms": 1.62
  },
  {
   "id": "KN-23",
@@ -373,7 +373,7 @@
   "expected": "12000032881",
   "actual": "12000032881",
   "passed": true,
-  "ms": 2.01
+  "ms": 1.35
  },
  {
   "id": "KN-24",
@@ -381,7 +381,7 @@
   "expected": "12000045051",
   "actual": "12000045051",
   "passed": true,
-  "ms": 2.12
+  "ms": 1.49
  },
  {
   "id": "KN-01",
@@ -389,7 +389,7 @@
   "expected": "5000682672",
   "actual": "5000682672",
   "passed": true,
-  "ms": 2.34
+  "ms": 1.8
  },
  {
   "id": "KN-02",
@@ -397,7 +397,7 @@
   "expected": "12000103849",
   "actual": "12000103849",
   "passed": true,
-  "ms": 2.51
+  "ms": 1.77
  },
  {
   "id": "KN-03",
@@ -405,7 +405,7 @@
   "expected": "12000078399",
   "actual": "12000078399",
   "passed": true,
-  "ms": 2.33
+  "ms": 1.74
  },
  {
   "id": "KN-04",
@@ -413,7 +413,7 @@
   "expected": "12000078856",
   "actual": "12000078856",
   "passed": true,
-  "ms": 2.33
+  "ms": 1.71
  },
  {
   "id": "KN-05",
@@ -421,7 +421,7 @@
   "expected": "12000077983",
   "actual": "12000077983",
   "passed": true,
-  "ms": 2.27
+  "ms": 1.57
  },
  {
   "id": "KN-06",
@@ -429,7 +429,7 @@
   "expected": "12000049987",
   "actual": "12000049987",
   "passed": true,
-  "ms": 2.09
+  "ms": 1.66
  },
  {
   "id": "KN-07",
@@ -437,7 +437,7 @@
   "expected": "5000674165",
   "actual": "5000674165",
   "passed": true,
-  "ms": 2.05
+  "ms": 1.37
  },
  {
   "id": "KN-08",
@@ -445,7 +445,7 @@
   "expected": "12000045051",
   "actual": "12000045051",
   "passed": true,
-  "ms": 2.02
+  "ms": 1.5
  },
  {
   "id": "KN-09",
@@ -453,7 +453,7 @@
   "expected": "12000003538",
   "actual": "12000003538",
   "passed": true,
-  "ms": 2.16
+  "ms": 1.58
  },
  {
   "id": "KN-10",
@@ -461,7 +461,7 @@
   "expected": "12000034716",
   "actual": "12000034716",
   "passed": true,
-  "ms": 2.41
+  "ms": 1.62
  },
  {
   "id": "KN-11",
@@ -469,7 +469,7 @@
   "expected": "12000032881",
   "actual": "12000032881",
   "passed": true,
-  "ms": 2.01
+  "ms": 1.52
  },
  {
   "id": "KN-12",
@@ -477,7 +477,7 @@
   "expected": "5000568062",
   "actual": "5000568062",
   "passed": true,
-  "ms": 2.2
+  "ms": 1.71
  },
  {
   "id": "KN-13",
@@ -485,7 +485,7 @@
   "expected": "5000682659",
   "actual": "5000682659",
   "passed": true,
-  "ms": 2.02
+  "ms": 1.66
  },
  {
   "id": "KN-14",
@@ -493,7 +493,7 @@
   "expected": "12000052778",
   "actual": "12000052778",
   "passed": true,
-  "ms": 1.92
+  "ms": 1.65
  },
  {
   "id": "KN-15",
@@ -501,7 +501,7 @@
   "expected": "12000040224",
   "actual": "12000040224",
   "passed": true,
-  "ms": 2.21
+  "ms": 1.66
  },
  {
   "id": "KN-16",
@@ -509,7 +509,7 @@
   "expected": "12000009368",
   "actual": "12000009368",
   "passed": true,
-  "ms": 1.99
+  "ms": 1.58
  },
  {
   "id": "KN-17",
@@ -517,7 +517,7 @@
   "expected": "12000108611",
   "actual": "12000108611",
   "passed": true,
-  "ms": 2.51
+  "ms": 1.65
  },
  {
   "id": "KN-18",
@@ -525,7 +525,7 @@
   "expected": "12000052777",
   "actual": "12000052777",
   "passed": true,
-  "ms": 3.6
+  "ms": 1.63
  },
  {
   "id": "KN-19",
@@ -533,7 +533,7 @@
   "expected": "abstain",
   "actual": "abstain",
   "passed": true,
-  "ms": 2.45
+  "ms": 1.51
  },
  {
   "id": "KN-20",
@@ -541,7 +541,7 @@
   "expected": "abstain",
   "actual": "abstain",
   "passed": true,
-  "ms": 1.85
+  "ms": 1.49
  },
  {
   "id": "KN-21",
@@ -549,7 +549,7 @@
   "expected": "5000682672",
   "actual": "5000682672",
   "passed": true,
-  "ms": 2.16
+  "ms": 1.54
  },
  {
   "id": "KN-22",
@@ -557,7 +557,7 @@
   "expected": "12000103849",
   "actual": "12000103849",
   "passed": true,
-  "ms": 1.95
+  "ms": 1.77
  },
  {
   "id": "KN-23",
@@ -565,7 +565,7 @@
   "expected": "12000032881",
   "actual": "12000032881",
   "passed": true,
-  "ms": 2.4
+  "ms": 1.55
  },
  {
   "id": "KN-24",
@@ -573,7 +573,7 @@
   "expected": "12000045051",
   "actual": "12000045051",
   "passed": true,
-  "ms": 1.96
+  "ms": 1.8
  },
  {
   "id": "IN-01",
@@ -581,7 +581,7 @@
   "expected": "How-to",
   "actual": "How-to",
   "passed": true,
-  "ms": 80.66
+  "ms": 44.79
  },
  {
   "id": "IN-02",
@@ -589,7 +589,7 @@
   "expected": "How-to",
   "actual": "How-to",
   "passed": true,
-  "ms": 24.41
+  "ms": 15.06
  },
  {
   "id": "IN-03",
@@ -597,7 +597,7 @@
   "expected": "How-to",
   "actual": "How-to",
   "passed": true,
-  "ms": 18.76
+  "ms": 17.05
  },
  {
   "id": "IN-04",
@@ -605,7 +605,7 @@
   "expected": "How-to",
   "actual": "How-to",
   "passed": true,
-  "ms": 26.94
+  "ms": 13.32
  },
  {
   "id": "IN-05",
@@ -613,7 +613,7 @@
   "expected": "Troubleshooting",
   "actual": "Troubleshooting",
   "passed": true,
-  "ms": 18.23
+  "ms": 15.08
  },
  {
   "id": "IN-06",
@@ -621,7 +621,7 @@
   "expected": "Troubleshooting",
   "actual": "Troubleshooting",
   "passed": true,
-  "ms": 21.11
+  "ms": 14.24
  },
  {
   "id": "IN-07",
@@ -629,7 +629,7 @@
   "expected": "Troubleshooting",
   "actual": "Troubleshooting",
   "passed": true,
-  "ms": 19.64
+  "ms": 15.52
  },
  {
   "id": "IN-08",
@@ -637,7 +637,7 @@
   "expected": "Project",
   "actual": "Project",
   "passed": true,
-  "ms": 22.23
+  "ms": 12.89
  },
  {
   "id": "IN-09",
@@ -645,7 +645,7 @@
   "expected": "Project",
   "actual": "Project",
   "passed": true,
-  "ms": 21.64
+  "ms": 15.64
  },
  {
   "id": "IN-10",
@@ -653,7 +653,7 @@
   "expected": "Project",
   "actual": "Project",
   "passed": true,
-  "ms": 19.45
+  "ms": 13.09
  },
  {
   "id": "IN-11",
@@ -661,7 +661,7 @@
   "expected": "Billing",
   "actual": "Billing",
   "passed": true,
-  "ms": 19.14
+  "ms": 13.7
  },
  {
   "id": "IN-12",
@@ -669,7 +669,7 @@
   "expected": "Billing",
   "actual": "Billing",
   "passed": true,
-  "ms": 21.52
+  "ms": 14.71
  },
  {
   "id": "IN-13",
@@ -677,7 +677,7 @@
   "expected": "Billing",
   "actual": "Billing",
   "passed": true,
-  "ms": 29.72
+  "ms": 13.84
  },
  {
   "id": "IN-14",
@@ -685,7 +685,7 @@
   "expected": "Complaint",
   "actual": "Complaint",
   "passed": true,
-  "ms": 20.05
+  "ms": 10.45
  },
  {
   "id": "IN-15",
@@ -693,7 +693,7 @@
   "expected": "Complaint",
   "actual": "Complaint",
   "passed": true,
-  "ms": 19.45
+  "ms": 12.86
  },
  {
   "id": "IN-16",
@@ -701,7 +701,7 @@
   "expected": "Quote",
   "actual": "Quote",
   "passed": true,
-  "ms": 20.51
+  "ms": 11.54
  },
  {
   "id": "IN-17",
@@ -709,7 +709,7 @@
   "expected": "Quote",
   "actual": "Quote",
   "passed": true,
-  "ms": 19.29
+  "ms": 14.27
  },
  {
   "id": "IN-18",
@@ -717,7 +717,7 @@
   "expected": "Follow-up",
   "actual": "Follow-up",
   "passed": true,
-  "ms": 20.44
+  "ms": 11.45
  },
  {
   "id": "IN-19",
@@ -725,7 +725,7 @@
   "expected": "Follow-up",
   "actual": "Follow-up",
   "passed": true,
-  "ms": 19.41
+  "ms": 12.97
  },
  {
   "id": "IN-20",
@@ -733,7 +733,7 @@
   "expected": "Billing",
   "actual": "Billing",
   "passed": true,
-  "ms": 22.15
+  "ms": 10.51
  },
  {
   "id": "IN-21",
@@ -741,7 +741,7 @@
   "expected": "Unclear",
   "actual": "Unclear",
   "passed": true,
-  "ms": 17.15
+  "ms": 12.73
  },
  {
   "id": "IN-22",
@@ -749,7 +749,7 @@
   "expected": "Troubleshooting",
   "actual": "Troubleshooting",
   "passed": true,
-  "ms": 20.79
+  "ms": 11.09
  },
  {
   "id": "SC-01",
@@ -757,7 +757,7 @@
   "expected": "map",
   "actual": "map",
   "passed": true,
-  "ms": 17.38
+  "ms": 13.47
  },
  {
   "id": "SC-02",
@@ -765,7 +765,7 @@
   "expected": "grid",
   "actual": "grid",
   "passed": true,
-  "ms": 15.92
+  "ms": 9.79
  },
  {
   "id": "SC-03",
@@ -773,7 +773,7 @@
   "expected": "coupon",
   "actual": "coupon",
   "passed": true,
-  "ms": 16.61
+  "ms": 10.66
  },
  {
   "id": "SC-04",
@@ -781,7 +781,7 @@
   "expected": "logo",
   "actual": "logo",
   "passed": true,
-  "ms": 15.62
+  "ms": 9.79
  },
  {
   "id": "SC-05",
@@ -789,7 +789,7 @@
   "expected": "radius",
   "actual": "radius",
   "passed": true,
-  "ms": 18.77
+  "ms": 11.41
  },
  {
   "id": "SC-06",
@@ -797,7 +797,7 @@
   "expected": "payment",
   "actual": "payment",
   "passed": true,
-  "ms": 17.03
+  "ms": 9.97
  },
  {
   "id": "SC-07",
@@ -805,7 +805,7 @@
   "expected": "filters",
   "actual": "filters",
   "passed": true,
-  "ms": 18.82
+  "ms": 10.82
  },
  {
   "id": "SC-08",
@@ -813,7 +813,7 @@
   "expected": "mobile",
   "actual": "mobile,question",
   "passed": false,
-  "ms": 18.52
+  "ms": 9.98
  },
  {
   "id": "SC-09",
@@ -821,7 +821,7 @@
   "expected": "checkout",
   "actual": "checkout",
   "passed": true,
-  "ms": 18.29
+  "ms": 13.6
  },
  {
   "id": "SC-10",
@@ -829,7 +829,7 @@
   "expected": "notice",
   "actual": "notice",
   "passed": true,
-  "ms": 18.62
+  "ms": 11.59
  },
  {
   "id": "SC-11",
@@ -837,7 +837,7 @@
   "expected": "question,search",
   "actual": "question,search",
   "passed": true,
-  "ms": 22.36
+  "ms": 11.34
  },
  {
   "id": "SC-12",
@@ -845,7 +845,7 @@
   "expected": "map,radius",
   "actual": "map,radius",
   "passed": true,
-  "ms": 21.13
+  "ms": 12.13
  },
  {
   "id": "SC-13",
@@ -853,7 +853,7 @@
   "expected": "grid",
   "actual": "grid",
   "passed": true,
-  "ms": 17.81
+  "ms": 9.5
  },
  {
   "id": "SC-14",
@@ -861,7 +861,7 @@
   "expected": "checkout,question",
   "actual": "checkout,question",
   "passed": true,
-  "ms": 19.03
+  "ms": 11.22
  },
  {
   "id": "SC-15",
@@ -869,7 +869,7 @@
   "expected": "deadline,logo",
   "actual": "deadline,logo",
   "passed": true,
-  "ms": 27.9
+  "ms": 9.62
  },
  {
   "id": "SC-16",
@@ -877,7 +877,7 @@
   "expected": "constraint,map",
   "actual": "constraint,map",
   "passed": true,
-  "ms": 20.54
+  "ms": 11.39
  },
  {
   "id": "SC-17",
@@ -885,7 +885,7 @@
   "expected": "removed",
   "actual": "removed",
   "passed": true,
-  "ms": 27.51
+  "ms": 20.01
  },
  {
   "id": "SC-18",
@@ -893,7 +893,7 @@
   "expected": "added,grid,map",
   "actual": "added,grid,map",
   "passed": true,
-  "ms": 45.84
+  "ms": 26.25
  },
  {
   "id": "SC-19",
@@ -901,7 +901,7 @@
   "expected": "modified,radius",
   "actual": "modified,radius",
   "passed": true,
-  "ms": 36.47
+  "ms": 22.84
  },
  {
   "id": "SC-20",
@@ -909,7 +909,7 @@
   "expected": "logo",
   "actual": "logo",
   "passed": true,
-  "ms": 19.86
+  "ms": 10.24
  },
  {
   "id": "SC-21",
@@ -917,7 +917,7 @@
   "expected": "payment,question",
   "actual": "payment,question",
   "passed": true,
-  "ms": 20.6
+  "ms": 17.61
  },
  {
   "id": "SC-22",
@@ -925,6 +925,6 @@
   "expected": "deadline,grid,removed",
   "actual": "deadline,grid,removed",
   "passed": true,
-  "ms": 40.11
+  "ms": 30.71
  }
 ]

@@ -37,6 +37,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import "./style.css";
+import { Recorder } from "./Recorder";
 type Source = {
   url: string;
   title: string;
@@ -149,6 +150,14 @@ type Scope = Sample & {
   model: string;
 };
 type Eval = {
+  baselines?: {
+    group: string;
+    model: string;
+    correct: number;
+    total: number;
+    median_ms: number;
+    p95_ms: number;
+  }[];
   groups?: {
     name: string;
     passed: number;
@@ -1215,6 +1224,7 @@ function Builder({ run, err, nonce }: Props) {
               </button>
             ))}
           </div>
+          <Recorder />
           <input
             aria-label="Project"
             placeholder="Project name"
@@ -1516,6 +1526,47 @@ function Results({ err }: Props) {
           ))}
         </div>
         <div className="panel stack">
+          <h2>Local model comparison</h2>
+          <p>
+            Two local classifiers predict the first source, email intent or
+            first meeting topic. These tests measure classification only. No
+            provider calls were made.
+          </p>
+          <div className="table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Classifier</th>
+                  <th>Matches</th>
+                  <th>Median ms</th>
+                  <th>P95 ms</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data?.baselines?.map((row) => (
+                  <tr key={row.group + row.model}>
+                    <td>{row.group}</td>
+                    <td>{row.model}</td>
+                    <td>
+                      {row.correct} / {row.total}
+                    </td>
+                    <td>{row.median_ms}</td>
+                    <td>{row.p95_ms}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <a
+            href="https://github.com/anilkumargadi27-hub/Bussiness_Labs/blob/main/evaluations/results/local_models.json"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Inspect individual predictions <ArrowUpRight />
+          </a>
+        </div>
+        <div className="panel stack">
           <h2>Workspace feedback</h2>
           <small>
             Manual decisions from the latest 200 drafts. Automatic simulation is
@@ -1632,6 +1683,9 @@ function Settings({ health, stats, run, nonce }: Props) {
           <a href="/docs" target="_blank">
             API documentation <ArrowUpRight />
           </a>
+        </div>
+        <div className="panel stack">
+          <Recorder camera />
         </div>
         <div className="panel stack">
           <h3>Workspace recovery</h3>
